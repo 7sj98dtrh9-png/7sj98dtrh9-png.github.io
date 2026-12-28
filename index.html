@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Van Power Pro</title>
+<meta name="claude:search" content="A black, grey and red phone-first dashboard for a 12V lithium battery in a van. Shows an animated energy flow, charge level, cell voltages, realistic runtime, history, alerts and diagnostics, read over Bluetooth or in a labelled demo. Similar to a battery monitor or off-grid power app.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+/* Black, grey and red in every theme. Red is the brand; green = charging, orange = using, grey = idle. Faults are a solid red bar with words. */
+:root{color-scheme:dark;--bg:#0c0c0d;--panel:#1b1b1e;--line:#36363b;--ink:#f6f6f7;--dim:#a9a9b0;--red:#d81f2a;--in:#45cf82;--out:#ff9a4d;--bad:#ff6b70;--idle:#66666e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.45 -apple-system,"SF Pro Text",Inter,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;padding-bottom:84px;overflow-x:clip}
+main,.top{max-width:760px;margin:auto;padding:0 16px}
+h1{font-size:19px;margin:0}h2{font-size:18px;margin:26px 0 10px}p{margin:6px 0}
+button,select,input{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:8px 14px}
+button{cursor:pointer}button.go{background:var(--red);border-color:var(--red);color:#fff;font-weight:650}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.dim{color:var(--dim)}.small{font-size:13.5px}
+.tag{font-size:13px;color:var(--dim)}.in{color:var(--in)}.out{color:var(--out)}.bad{color:var(--bad)}
+.list{border-top:1px solid var(--line)}.list>div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list b{font-weight:600;text-align:right;flex:none;max-width:62%}.list .tag{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(#26262a,#151517);border-bottom:3px solid var(--red)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:13px}.logo{display:flex;align-items:center;gap:10px}
+#link{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--dim)}#link i{width:10px;height:10px;border-radius:50%;background:var(--idle)}
+#link.ok i{background:var(--in)}#link.stale i{background:var(--bad)}
+#demo{background:#e9e9ec;color:#111;text-align:center;font-weight:650;padding:7px 16px}
+#msg{max-width:760px;margin:0 auto;padding:0 16px}#msg p{background:var(--panel);border-radius:10px;padding:10px 14px;margin-top:12px}#msg .bad{background:var(--red);color:#fff;font-weight:600}
+[hidden]{display:none!important}
+</style>
+<div id="demo" hidden>DEMO: simulated numbers, not your battery</div>
+<header><div class="top"><div class="logo"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#d81f2a"/><path d="M4 19V11q0-2 2-2h12l5 5 3 1v4M4 19h3m6 0h6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20" r="2.4" fill="#fff"/><circle cx="22" cy="20" r="2.4" fill="#fff"/></svg><h1>Van Power Pro</h1></div><div id="link"><i></i><span id="linkT">Not connected</span></div></div></header>
+<div id="msg" aria-live="polite"></div>
+<main>
+<style>
+#flow{display:block;width:100%;height:auto;max-width:560px;margin:auto}
+#flow text{fill:var(--ink);text-anchor:middle;font-size:13px}#flow .d{fill:var(--dim);font-size:12px}#flow .big{font-size:46px;font-weight:750}
+#flow .nd{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+#flow .w{fill:none;stroke:var(--idle);stroke-width:4;stroke-linecap:round;opacity:.45}
+#flow .w.on{opacity:1;stroke-dasharray:2 12;animation:run .9s linear infinite}#flow .w.in{stroke:var(--in)}#flow .w.out{stroke:var(--out)}#flow .w.bad{stroke:var(--bad)}
+@keyframes run{to{stroke-dashoffset:-14}}
+.net{text-align:center;font-size:27px;font-weight:680;margin:4px 0 0}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin:16px 0}
+.three div{background:var(--bg);padding:12px 4px;text-align:center}.three b{display:block;font-size:21px}
+</style>
+<section id="s-overview">
+<div class="row" id="start" style="justify-content:center;padding:8px 0 14px"><button class="go" id="connect">Connect battery</button><button id="demoB">Try the demo</button></div>
+<svg id="flow" viewBox="0 0 360 372" role="img" aria-label="Live energy flow from charging sources to battery to van">
+<path class="w" id="wAlt" d="M80 62V88Q80 104 96 104H128"/><path class="w" id="wSol" d="M280 62V88Q280 104 264 104H232"/><path class="w" id="wChg" d="M180 130V160"/><path class="w" id="wOut" d="M180 296V318"/>
+<rect class="nd" x="14" y="8" width="132" height="54" rx="12"/><text x="80" y="30">Alternator</text><text class="d" id="fAlt" x="80" y="49">–</text>
+<rect class="nd" x="214" y="8" width="132" height="54" rx="12"/><text x="280" y="30">Solar</text><text class="d" id="fSol" x="280" y="49">–</text>
+<rect class="nd" x="128" y="78" width="104" height="52" rx="12"/><text x="180" y="99">Charger</text><text class="d" id="fChg" x="180" y="118">–</text>
+<rect x="154" y="160" width="52" height="8" rx="3" fill="#66666e"/><clipPath id="cp"><rect x="98" y="168" width="164" height="128" rx="16"/></clipPath>
+<rect class="nd" x="98" y="168" width="164" height="128" rx="16"/><g clip-path="url(#cp)"><rect id="fill" x="98" y="296" width="164" height="0" fill="#45cf82" opacity=".3"/></g>
+<text class="big" id="fSoc" x="180" y="240">–</text><text class="d" id="fAh" x="180" y="266">No reading yet</text>
+<rect class="nd" x="98" y="318" width="164" height="50" rx="12"/><text x="180" y="339">Van and inverter</text><text class="d" id="fOut" x="180" y="357">–</text>
+</svg>
+<p class="net" id="net">Waiting for a reading</p><p class="dim" style="text-align:center" id="netS"></p>
+<div class="three"><div><b id="oV">–</b><span class="tag">Volts, measured</span></div><div><b id="oA">–</b><span class="tag">Amps, measured</span></div><div><b id="oW">–</b><span class="tag">Watts, calculated</span></div></div>
+<h2>How long it will last</h2><div class="list" id="run"></div><p class="small dim" id="runN"></p>
+<h2>Can I run it?</h2>
+<div class="row"><label for="pW" class="small dim">Watts <input id="pW" type="number" inputmode="numeric" min="1" max="1200" value="200" style="width:92px"></label><label for="pH" class="small dim">Hours <input id="pH" type="number" inputmode="decimal" min="0.1" max="240" step="0.5" value="3" style="width:84px"></label></div>
+<div class="row" id="pre" style="margin-top:10px"></div><p id="plan"></p><p class="small dim">Button wattages are starting guesses. Change the number to suit your gear.</p>
+</section>
+
+<style>
+.cells{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}.cells div{background:var(--panel);border-radius:12px;padding:12px 4px;text-align:center;border:2px solid transparent}
+.cells b{display:block;font-size:19px}.cells .hi{border-color:var(--out)}.cells .lo{border-color:#6bb6ff}
+</style>
+<section id="s-battery" hidden>
+<h2>Cells</h2><div class="cells" id="cells"></div><p id="gap" class="dim"></p>
+<h2>Battery</h2><div class="list" id="bat"></div>
+<h2>Highest cell voltages seen</h2><div class="list" id="peak"></div><p class="small dim">Recorded on this phone while the app is open. Check this after a full charge: closely matched cells at rest do not prove they stay matched near 100%.</p>
+</section>
+
+<section id="s-charging" hidden>
+<h2>Into the battery</h2><p class="net" style="text-align:left" id="cNow">–</p><p class="dim" id="cSub"></p>
+<svg class="ch" id="c3" role="img" aria-label="Recent charging power"></svg><div class="list" id="chg"></div>
+<h2>Charging sessions</h2><table><thead><tr><th>Started</th><th>Time</th><th>Average</th><th>Added</th></tr></thead><tbody id="sess"></tbody></table><p class="small dim">Worked out from battery readings while the app was open. The source, alternator or solar, needs the charger connection.</p>
+<h2>DC-DC charger</h2><div class="list" id="dc"></div><p class="small dim" id="dcN"></p>
+</section>
+
+<style>
+.seg{display:flex;gap:8px;margin:14px 0}.seg button{flex:1;padding:8px 4px}.seg [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.ch{width:100%;height:170px;display:block}.ch text{fill:var(--dim);font-size:12px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line)}th{color:var(--dim);font-weight:500}th:first-child,td:first-child{text-align:left}
+</style>
+<section id="s-history" hidden>
+<div class="seg" id="seg"></div>
+<h2>Charge level, %</h2><svg class="ch" id="c1" role="img" aria-label="Charge level over time"></svg>
+<h2>Net power, W</h2><svg class="ch" id="c2" role="img" aria-label="Net power over time"></svg><p class="small dim">Above the line is charging. Gaps are times with no readings.</p>
+<h2>Energy by day</h2><table><thead><tr><th>Day</th><th>In, Wh</th><th>Out, Wh</th><th>Recorded</th></tr></thead><tbody id="days"></tbody></table>
+<p class="small dim">Net at the battery, calculated from readings. Loads that run while charging are not counted here.</p>
+<div class="row" style="margin-top:12px"><button id="csv">Copy history as CSV</button><button id="wipe">Clear history</button></div>
+</section>
+
+<style>#ev div{font-size:14.5px;padding:9px 0;border-bottom:1px solid var(--line)}#raw{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--panel);border-radius:10px;padding:12px;margin:8px 0}.set label{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}.set input{width:104px;text-align:right}</style>
+<section id="s-more" hidden>
+<h2>Label what is running</h2><p class="small dim">Tap when you switch something on or off. The labels are saved with the power reading, ready for appliance recognition later.</p><div class="row" id="labs"></div>
+<h2>Events</h2><div id="ev"></div>
+<h2>Connection health</h2><div class="list" id="diag"></div>
+<h2>Raw messages</h2><div id="raw">None yet</div><button id="cpy">Copy for troubleshooting</button>
+<h2>Settings</h2><div class="set" id="set"></div><p class="small dim">Alerts appear only while this page is open. The cell and temperature limits are starting points, not KickAss limits.</p>
+<div class="row" style="margin-top:12px"><button id="dis">Disconnect</button><button id="demo2">Start or stop demo</button></div>
+<h2>Safety</h2><p>This app can send only two messages to the battery: read status and read cell voltages. It has no code to change settings, switch charging or discharging, or update firmware.</p>
+</section>
+</main>
+<style>nav{position:fixed;inset:auto 0 0 0;background:#161618;border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}nav button{flex:1;max-width:150px;background:none;border:0;border-radius:0;min-height:58px;padding:6px 2px;font-size:14px;color:var(--dim)}nav [aria-current=page]{color:var(--ink);font-weight:680;box-shadow:inset 0 3px var(--red)}</style>
+<nav id="nav" aria-label="Sections"></nav>
+
+<script id="core">
+/* Battery protocol (JBD). Pure functions, no Bluetooth here. */
+const READS=Object.freeze({status:Object.freeze([0xDD,0xA5,0x03,0x00,0xFF,0xFD,0x77]),cells:Object.freeze([0xDD,0xA5,0x04,0x00,0xFF,0xFC,0x77])});
+const FAULTS=['Cell voltage too high','Cell voltage too low','Battery voltage too high','Battery voltage too low','Too hot to charge','Too cold to charge','Too hot to discharge','Too cold to discharge','Charge current too high','Discharge current too high','Short circuit','Monitoring chip fault','Output locked by software','Charge timeout'];
+const u16=(f,i)=>f[i]<<8|f[i+1], s16=(f,i)=>{const v=u16(f,i);return v>32767?v-65536:v};
+/* Returns {need} while incomplete, {err} when bad, {frame} when the checksum passes. */
+function checkFrame(b,cmd){
+  if(!b.length)return{need:1};
+  if(b[0]!==0xDD)return{err:'Reply did not start correctly'};
+  if(b.length>1&&b[1]!==cmd)return{err:'Reply was for a different request'};
+  if(b.length>2&&b[2]!==0)return{err:'Battery refused the request (code '+b[2]+')'};
+  if(b.length<4)return{need:1};
+  const n=b[3]+7; if(b.length<n)return{need:n-b.length};
+  if(b.length>n)return{err:'Reply was too long'};
+  if(b[n-1]!==0x77)return{err:'Reply did not end correctly'};
+  let sum=0;for(let i=2;i<n-3;i++)sum+=b[i];
+  if(((0x10000-sum)&0xFFFF)!==u16(b,n-3))return{err:'Checksum did not match'};
+  return{frame:b};
+}
+function parseStatus(f){
+  if(f[3]<23)throw Error('Status reply was too short');
+  const nt=f[26],t=[];
+  if(27+2*nt>f.length-3)throw Error('Temperature data was incomplete');
+  for(let i=0;i<nt;i++)t.push((u16(f,27+2*i)-2731)/10);
+  const bits=u16(f,20),r={v:u16(f,4)/100,a:s16(f,6)/100,rem:u16(f,8)/100,cap:u16(f,10)/100,cycles:u16(f,12),bal:u16(f,16),faults:FAULTS.filter((_,i)=>bits>>i&1),soc:f[23],chgOn:!!(f[24]&1),disOn:!!(f[24]&2),n:f[25],temps:t};
+  if(r.n<3||r.n>32||r.v/r.n<1.5||r.v/r.n>4.5||r.cap<5||r.rem>r.cap*1.2||r.soc>100||Math.abs(r.a)>800||t.some(x=>x<-45||x>130))throw Error('Values were outside a believable range');
+  return r;
+}
+function parseCells(f){const c=[];if(f[3]%2)throw Error('Cell reply was the wrong size');for(let i=0;i<f[3];i+=2)c.push(u16(f,4+i)/1000);if(!c.length||c.some(v=>v<1||v>5))throw Error('Cell values were outside a believable range');return c}
+/* A charging session is a run of minutes averaging over 1 A in, joined across gaps of up to 3 minutes. */
+function sessions(mins){const o=[];let c=null;for(const m of mins){if(!m[1]||(m[5]-m[6])/(m[1]/3600)<1)continue;if(!c||m[0]-c.end>3){c={start:m[0],end:m[0],sec:0,ah:0,wh:0};o.push(c)}c.end=m[0];c.sec+=m[1];c.ah+=m[5]-m[6];c.wh+=m[7]-m[8]}return o}
+/* minutes: [minute, secs, socSum, vSum, n, ahIn, ahOut, whIn, whOut]. Charging minutes hide the van's use, so they are left out. */
+function average(mins,hours,now){let sec=0,ds=0,ah=0;const from=now/6e4-hours*60;for(const m of mins)if(m[0]>=from){sec+=m[1];if(m[5]<=m[6]){ds+=m[1];ah+=m[6]}}return{cover:Math.min(1,sec/(hours*3600)),amps:ds>=600?ah/(ds/3600):null}}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),T=(i,t)=>{const e=$(i);if(e.textContent!==t)e.textContent=t},esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const f1=(x,d=1)=>x==null||!isFinite(x)?'–':x.toFixed(d).replace(/^-(0(\.0+)?)$/,'$1'),hm=h=>h==null||!isFinite(h)||h<0?'–':h>=72?Math.round(h/24)+' days':Math.floor(h)+' h '+String(Math.floor(h%1*60)).padStart(2,'0')+' min';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('vpp.'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('vpp.'+k,JSON.stringify(v))}catch{}};
+const DEF={reserve:10,lowSoc:20,gap:50,hiCell:3.65,loCell:2.9,hot:50};
+let set={...DEF,...load('set',{})},mode='off',cur=null,last=0,charger=null,live=[],real={mins:load('min',[]),ev:load('ev',[]),peak:load('peak',{})},demo=null,range='live',sess=null,stats=newStats(),raw=[],alerted=new Set(),dirty=0;
+function newStats(){return{ok:0,bad:0,late:0,drops:0}}
+const store=()=>mode==='demo'?demo:real,STALE=12e3,fresh=()=>cur&&Date.now()-last<STALE;
+
+/* ---------- records ---------- */
+function event(t,bad){const s=store();s.ev.unshift([Date.now(),t,bad?1:0]);s.ev.length=Math.min(s.ev.length,300);if(mode!=='demo')save('ev',s.ev)}
+function take(r){
+  const now=Date.now(),s=store(),p=live[live.length-1];r.t=now;r.w=r.v*r.a;
+  if(p&&now-p.t<=15e3&&!p.gap){const dt=(now-p.t)/1e3,a=(p.a+r.a)/2,w=(p.w+r.w)/2,k=Math.floor(now/6e4);let m=s.mins[s.mins.length-1];
+    if(!m||m[0]!==k){m=[k,0,0,0,0,0,0,0,0];s.mins.push(m);if(s.mins.length>20160)s.mins.shift()}
+    m[1]=+(m[1]+dt).toFixed(1);m[2]=+(m[2]+r.pct).toFixed(1);m[3]=+(m[3]+r.v).toFixed(2);m[4]++;const h=dt/3600;if(a>=0){m[5]+=a*h;m[7]+=w*h}else{m[6]-=a*h;m[8]-=w*h}}
+  if(cur&&Math.sign(Math.round(cur.a))!==Math.sign(Math.round(r.a))&&Math.abs(r.a-cur.a)>1)event(r.a>1?'Charging started at '+f1(r.a)+' A':r.a<-1?'Battery now supplying '+f1(-r.a)+' A':'Current close to zero');
+  if(cur)for(const x of r.faults)if(!cur.faults.includes(x))event('Protection: '+x,1);
+  if(r.cells){const pk=s.peak;r.cells.forEach((v,i)=>{pk.c??=[];if(!(pk.c[i]>=v))pk.c[i]=v});const g=(Math.max(...r.cells)-Math.min(...r.cells))*1e3;if(!(pk.g>=g)){pk.g=g;pk.gp=r.pct;pk.ga=r.a;pk.gt=now}}
+  live.push(r);if(live.length>900)live.shift();cur=r;last=now;sess??={t:now};
+  if(mode==='live'&&now-dirty>2e4){dirty=now;save('min',s.mins);save('peak',s.peak)}
+  check(r);draw();
+}
+function check(r){const c=r.cells||[],hi=Math.max(...c),lo=Math.min(...c),L=[];
+  if(r.pct<=set.lowSoc)L.push('Battery is at '+f1(r.pct,0)+'%');if(c.length&&(hi-lo)*1e3>=set.gap)L.push('Cells are '+f1((hi-lo)*1e3,0)+' mV apart');
+  if(c.length&&hi>=set.hiCell)L.push('Cell '+(c.indexOf(hi)+1)+' is high at '+f1(hi,3)+' V');if(c.length&&lo<=set.loCell)L.push('Cell '+(c.indexOf(lo)+1)+' is low at '+f1(lo,3)+' V');
+  if(r.temps.some(t=>t>=set.hot))L.push('Battery is at '+f1(Math.max(...r.temps),0)+' °C');for(const x of r.faults)L.push('Protection active: '+x);
+  const ks=L.map(x=>x.replace(/[\d.]+/g,'#'));ks.forEach((k,i)=>{if(!alerted.has(k)){alerted.add(k);event(L[i],1)}});for(const k of[...alerted])if(!ks.includes(k))alerted.delete(k);r.alerts=L}
+
+/* ---------- Bluetooth: read-only ---------- */
+let dev=null,tx=null,rx=null,want=false,wait=null,loopId=0;
+const pause=ms=>new Promise(r=>setTimeout(r,ms)),hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join(' ').toUpperCase();
+const note=t=>{raw.push(new Date().toLocaleTimeString()+'  '+t);if(raw.length>60)raw.shift()};
+let sayMsg='';const say=t=>{sayMsg=t;banner()};
+function onData(e){const d=e.target.value,b=new Uint8Array(d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength));note('from battery: '+hex(b));if(!wait)return;wait.buf.push(...b);const r=checkFrame(wait.buf,wait.cmd);if(r.need)return;const w=wait;wait=null;clearTimeout(w.to);r.err?w.no(Error(r.err)):w.ok(r.frame)}
+async function ask(name){
+  const msg=READS[name];if(!msg)throw Error('Request not allowed');
+  const p=new Promise((ok,no)=>{wait={buf:[],cmd:msg[2],ok,no,to:setTimeout(()=>{const got=wait?.buf.length||0;wait=null;stats.late++;no(Error(got?'Part of the reply was missing ('+got+' bytes arrived)':'No reply'))},2500)}});
+  p.catch(()=>{});const b=new Uint8Array(msg);note('read '+name+': '+hex(b));
+  try{tx.writeValueWithoutResponse?await tx.writeValueWithoutResponse(b):await tx.writeValue(b)}catch(e){clearTimeout(wait?.to);wait=null;throw e}
+  return p}
+async function pick(){
+  if(!navigator.bluetooth){say('This browser cannot use Bluetooth. Open this page in the free Bluefy app on your iPhone.');return}
+  try{dev=await navigator.bluetooth.requestDevice({filters:[{services:[0xff00]}]})}catch(e){say(/cancel|chosen/i.test(e.message)?'No battery chosen.':'Could not search for the battery: '+e.message);return}
+  stop();mode='live';want=true;cur=null;live=[];sess=null;stats=newStats();dev.addEventListener('gattserverdisconnected',lost);link(++loopId)}
+function lost(){if(!want)return;stats.drops++;if(live.length)live[live.length-1].gap=1;event('Bluetooth connection lost',1);link(++loopId)}
+async function link(id){let n=0;while(want&&id===loopId){try{
+    say(n?'Reconnecting to the battery…':'Connecting to the battery…');const g=await dev.gatt.connect(),s=await g.getPrimaryService(0xff00);rx=await s.getCharacteristic(0xff01);tx=await s.getCharacteristic(0xff02);
+    rx.removeEventListener('characteristicvaluechanged',onData);rx.addEventListener('characteristicvaluechanged',onData);await rx.startNotifications();if(id!==loopId)return;event('Battery connected');say('');poll(id);return}
+  catch(e){note('connect: '+e.message);n++;await pause(Math.min(15e3,1500*n))}}}
+async function poll(id){let miss=0;while(want&&id===loopId){try{
+    const r=parseStatus(await ask('status'));await pause(120);let c=null;try{c=parseCells(await ask('cells'))}catch(e){note('cells: '+e.message);stats.bad++}
+    if(id!==loopId)return;if(c&&(c.length!==r.n||Math.abs(c.reduce((a,b)=>a+b)-r.v)>.25)){note('cells did not add up to battery voltage');c=null}
+    r.cells=c;r.pct=r.rem/r.cap*100;stats.ok++;miss=0;say('');take(r)}
+  catch(e){if(id!==loopId)return;stats.bad++;miss++;note(e.message);if(miss>=3)say('No valid reply for a while: '+e.message+'. Move closer and close the KickAss and iTechworld apps.');if(miss>=6&&dev.gatt.connected){miss=0;dev.gatt.disconnect();return}draw()}
+  await pause(2000)}}
+function stop(){want=false;loopId++;clearTimeout(wait?.to);wait=null;if(mode==='live'){save('min',real.mins);save('peak',real.peak)}clearInterval(simId);simId=0;try{if(dev?.gatt.connected)dev.gatt.disconnect()}catch{}mode='off';cur=null;charger=null;live=[];sess=null;alerted.clear();sayMsg='';dev?.removeEventListener('gattserverdisconnected',lost)}
+
+/* ---------- demo ---------- */
+let simId=0;
+function startDemo(){stop();mode='demo';demo={mins:[],ev:[],peak:{}};stats=newStats();const now=Math.floor(Date.now()/6e4);let q=74;
+  for(let i=7*1440;i>0;i--){const m=now-i,hr=new Date(m*6e4).getHours(),drive=hr===9||hr===16,fr=m%30<11,a=(drive?24:0)-(fr?2.7:.3)-(hr>18&&hr<22?5:0);q=Math.min(99,Math.max(20,q+a/60/3.2));const v=13.1+q/500+(a>0?.15:0),h=Math.abs(a)/60;if(m%977<40)continue;demo.mins.push([m,60,q*30,v*30,30,a>0?h:0,a<0?h:0,a>0?h*v:0,a<0?h*v:0])}
+  demo.q=q;let k=0;const step=()=>{k++;const drive=Math.floor(k/14)%2===0,fr=Math.floor(k/9)%2===0,wob=Math.sin(k)*.3,use=(fr?2.7:0)+1.1,a=(drive?26+wob:0)-use;demo.q=Math.min(99.5,Math.max(5,demo.q+a*2/3600/3.2));
+    const base=(13.1+demo.q/500+(a>0?.18:0))/4,cells=[.002,-.001,0,.001].map(x=>+(base+x*(a>0?3:1)).toFixed(3)),v=+cells.reduce((x,y)=>x+y).toFixed(2);
+    charger=drive?{altV:14.1+wob/3,altA:21.5+wob,solV:18.2,solA:4.1,outV:v+.1,outA:26+wob,stage:'Bulk'}:{altV:12.6,altA:0,solV:0,solA:0,outV:v,outA:0,stage:'Standby'};
+    stats.ok++;take({v,a,rem:demo.q*3.2,cap:320,cycles:12,bal:0,faults:[],soc:Math.round(demo.q),pct:demo.q,chgOn:true,disOn:true,n:4,temps:[29.7,32],cells})};step();simId=setInterval(step,2000);$('start').hidden=true;banner()}
+
+/* ---------- drawing ---------- */
+const TABS=[['overview','Overview'],['battery','Battery'],['charging','Charging'],['history','History'],['more','More']];let tab='overview';
+$('nav').innerHTML=TABS.map(([k,n])=>`<button data-k="${k}">${n}</button>`).join('');
+function show(k){tab=TABS.some(t=>t[0]===k)?k:'overview';for(const[x]of TABS)$('s-'+x).hidden=x!==tab;for(const b of $('nav').children)b.dataset.k===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');scrollTo(0,0);draw()}
+const list=(id,rows)=>$(id).innerHTML=rows.map(([a,b,t,c])=>`<div><span>${esc(a)}${t?`<span class="tag">${esc(t)}</span>`:''}</span><b class="${c||''}">${esc(b)}</b></div>`).join('');
+function banner(){$('demo').hidden=mode!=='demo';const L=[...(sayMsg?[sayMsg]:[]),...(fresh()?cur.alerts||[]:[])],h=L.map((x,i)=>`<p class="${i||!sayMsg?'bad':''}">${esc(x)}</p>`).join('');if($('msg').innerHTML!==h)$('msg').innerHTML=h}
+const wire=(id,on,c)=>$(id).setAttribute('class','w '+(on?'on '+c:''));
+function draw(){const r=cur,ok=fresh(),l=$('link');banner();l.className=mode==='off'?'':ok?'ok':'stale';
+  T('linkT',mode==='off'?'Not connected':mode==='demo'?'Demo running':ok?'Live':r?'Last reading '+Math.round((Date.now()-last)/1e3)+' s ago':'Waiting');
+  $('start').hidden=mode!=='off';document.querySelector('main').style.opacity=r&&!ok?.45:1;
+  if(tab==='overview')over(r,ok);if(tab==='battery')batt(r);if(tab==='charging')chg(r);if(tab==='history')hist();if(tab==='more')more()}
+function over(r,ok){const c=charger,ch=r&&r.a>.05,dis=r&&r.a<-.05,flt=r?.faults.length;
+  const side=(v,a)=>c?(a>.05?f1(v*a,0)+' W · '+f1(a)+' A':'Idle'):'Not connected';
+  T('fAlt',side(c?.altV,c?.altA));T('fSol',side(c?.solV,c?.solA));T('fChg',c?(c.outA>.05?f1(c.outV*c.outA,0)+' W':'Idle'):ch?'Over '+f1(r.w,0)+' W':'Not connected');
+  wire('wAlt',ok&&c?.altA>.05,'in');wire('wSol',ok&&c?.solA>.05,'in');wire('wChg',ok&&(ch||c?.outA>.05),flt?'bad':'in');wire('wOut',ok&&(dis||c?.outA-r?.a>.3),flt?'bad':'out');
+  T('fSoc',r?f1(r.pct,0)+'%':'–');T('fAh',r?f1(r.rem)+' of '+f1(r.cap,0)+' Ah':'No reading yet');const h=r?128*Math.min(100,r.pct)/100:0;$('fill').setAttribute('height',h);$('fill').setAttribute('y',296-h);$('fill').setAttribute('fill',flt?'#d81f2a':r&&r.pct<=set.lowSoc?'#ff9a4d':'#45cf82');
+  T('fOut',!r?'–':c&&c.outA>.05?f1(Math.max(0,c.outA-r.a)*r.v,0)+' W, calculated':dis?f1(-r.w,0)+' W · '+f1(-r.a)+' A':ch?'Hidden while charging':'Under 1 W');
+  $('net').className='net '+(ch?'in':dis?'out':'');T('net',!r?'Waiting for a reading':ch?'Charging at '+f1(r.w,0)+' W':dis?'Using '+f1(-r.w,0)+' W':'Resting');
+  T('netS',!r?'':ch?(r.a>.5?'About '+hm((r.cap-r.rem)/r.a)+' to full, estimated. Slows near 100%.':''):'Net at the battery');
+  T('oV',r?f1(r.v,2):'–');T('oA',r?f1(r.a,2):'–');T('oW',r?f1(r.w,0):'–');runs(r);plan(r)}
+function runs(r){const s=store(),now=Date.now(),use=r?r.rem-r.cap*set.reserve/100:0,rows=[];
+  if(!r){list('run',[['Connect to see runtime','–']]);T('runN','');return}
+  rows.push(['At this moment’s draw',r.a<-.05?hm(use/-r.a):'Not discharging','Changes whenever the fridge cycles']);
+  const w=[[1,'Last hour'],[6,'Last 6 hours'],[24,'Last 24 hours'],[48,'Last 48 hours'],[168,'Last 7 days']];
+  for(const[h,n]of w){const a=average(s.mins,h,now),c=Math.round(a.cover*100);rows.push(a.cover>=.6&&a.amps>.02?[n,hm(use/a.amps),f1(a.amps)+' A average · '+c+'% recorded · '+(a.cover>=.9?'high':'medium')+' confidence']:[n,'Not enough data',c+'% recorded, needs 60%'])}
+  list('run',rows);T('runN','Estimated down to your '+set.reserve+'% reserve. Averages skip time spent charging, because the van’s own use is hidden then.')}
+const PRE=[['Fridge running',36],['Starlink Mini',30],['PS5 Pro',200],['Projector',100]];$('pre').innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
+function plan(r){const w=+$('pW').value,h=+$('pH').value;if(!r){T('plan','Connect or start the demo to see the effect on your battery.');return}if(!(w>0&&h>0)){T('plan','Enter watts and hours.');return}
+  const end=r.pct-w*h/(12.8*r.cap)*100,most=(r.pct-set.reserve)/100*12.8*r.cap/w;T('plan',end>=set.reserve?`Yes. That uses about ${f1(w*h,0)} Wh and leaves about ${f1(end,0)}%, before anything else running.`:`Not for that long. You would reach your ${set.reserve}% reserve after about ${hm(most)}.`)}
+function batt(r){const c=r?.cells;if(!c){$('cells').innerHTML='';T('gap',r?'Cell voltages were not readable this time.':'No reading yet.')}else{const hi=Math.max(...c),lo=Math.min(...c);$('cells').innerHTML=c.map((v,i)=>`<div class="${hi===lo?'':v===hi?'hi':v===lo?'lo':''}"><b>${f1(v,3)}</b><span class="tag">Cell ${i+1}</span></div>`).join('');T('gap',`${f1((hi-lo)*1e3,0)} mV between highest (orange) and lowest (blue). Measured ${r.a>1?'while charging':r.a<-1?'while discharging':'near rest'}.`)}
+  list('bat',!r?[['No reading yet','–']]:[['Remaining',f1(r.rem,2)+' Ah','Measured'],['Remaining energy',f1(r.rem*12.8,0)+' Wh','Calculated at 12.8 V'],['Total capacity',f1(r.cap,0)+' Ah','Reported by battery'],...r.temps.map((t,i)=>['Temperature '+(i+1),f1(t)+' °C','Measured. Sensor position not confirmed']),['Charge cycles',String(r.cycles),'Reported by battery'],['Charging allowed',r.chgOn?'Yes':'No','Battery’s own switch',r.chgOn?'':'bad'],['Discharging allowed',r.disOn?'Yes':'No','Battery’s own switch',r.disOn?'':'bad'],['Cell balancing',r.bal?'Active':'Not active','Reported by battery'],['Protection',r.faults.length?r.faults.join(', '):'None active','Reported by battery',r.faults.length?'bad':'']]);
+  const p=store().peak;list('peak',p.c?[...p.c.map((v,i)=>['Cell '+(i+1),f1(v,3)+' V']),['Largest gap',f1(p.g,0)+' mV','At '+f1(p.gp,0)+'% and '+f1(p.ga)+' A, '+new Date(p.gt).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})]]:[['Nothing recorded yet','–']])}
+function chg(r){const c=charger,n=store().mins.filter(m=>new Date(m[0]*6e4).toDateString()===new Date().toDateString()),S=i=>n.reduce((a,m)=>a+m[i],0);
+  list('chg',[['Battery current',r?f1(r.a,2)+' A':'–','Measured, plus means charging',r&&r.a>.05?'in':''],['Strongest charge this visit',live.length?f1(Math.max(0,...live.map(x=>x.a)))+' A':'–','Measured'],['Time to full',r&&r.a>.5?hm((r.cap-r.rem)/r.a):'–','Estimated. Slows near 100%'],['Added today',f1(S(5))+' Ah · '+f1(S(7),0)+' Wh','Calculated while the app was open'],['Used today',f1(S(6))+' Ah · '+f1(S(8),0)+' Wh','Calculated while the app was open']]);
+  T('cNow',!r?'No reading yet':r.a>.05?f1(r.w,0)+' W charging':'Not charging');$('cNow').className='net '+(r&&r.a>.05?'in':'');T('cSub',r&&r.a>.05?f1(r.a,1)+' A at '+f1(r.v,2)+' V, after the van has taken its share':r?'Battery is at '+f1(r.pct,0)+'%':'');chart('c3',live.map(x=>[x.t,Math.max(0,x.w),0,x.gap]),1,0,null,'#45cf82','live');
+  $('sess').innerHTML=sessions(store().mins).reverse().slice(0,10).map(x=>`<tr><td>${esc(new Date(x.start*6e4).toLocaleString([],{weekday:'short',hour:'numeric',minute:'2-digit'}))}</td><td>${Math.max(1,Math.round(x.sec/60))} min</td><td>${f1(x.ah/(x.sec/3600))} A</td><td class="in">${f1(x.ah)} Ah</td></tr>`).join('')||'<tr><td colspan="4">None recorded yet</td></tr>';
+  const inW=c?c.altV*c.altA+c.solV*c.solA:0,oW=c?c.outV*c.outA:0,U='Not connected';
+  list('dc',[['Alternator input',c?f1(c.altV)+' V · '+f1(c.altA)+' A · '+f1(c.altV*c.altA,0)+' W':U],['Solar input',c?f1(c.solV)+' V · '+f1(c.solA)+' A · '+f1(c.solV*c.solA,0)+' W':U],['Total coming in',c?f1(inW,0)+' W':U,c?'Calculated':''],['Charger output',c?f1(c.outV)+' V · '+f1(c.outA)+' A · '+f1(oW,0)+' W':U],['Efficiency',c&&inW>50?f1(oW/inW*100,0)+'%':c?'Too little power':U,c?'Calculated':''],['Charging stage',c?c.stage:U],['Van use while charging',c&&c.outA>.05&&r?f1(Math.max(0,c.outA-r.a)*r.v,0)+' W':c?'–':U,c?'Calculated: charger output minus battery':''],['Charger temperature','Unavailable','Not known to be reported']]);
+  T('dcN',c?'Simulated charger, to show how this screen will look.':'Your charger will appear here once its Bluetooth messages have been identified. The app will not guess these numbers.')}
+const RG=[['live','Live'],['24','24 hours'],['168','7 days'],['336','14 days']];$('seg').innerHTML=RG.map(([k,n])=>`<button data-r="${k}">${n}</button>`).join('');
+function series(){if(range==='live')return live.map(x=>[x.t,x.pct,x.w,x.gap]);const from=Date.now()/6e4-range*60,b=range==='24'?5:30,o=new Map();for(const m of store().mins)if(m[0]>=from&&m[4]){const k=Math.floor(m[0]/b)*b,e=o.get(k)||[0,0,0,0];e[0]+=m[2];e[1]+=m[4];e[2]+=m[7]-m[8];e[3]+=m[1];o.set(k,e)}return[...o].map(([k,e])=>[k*6e4,e[0]/e[1],e[3]?e[2]/(e[3]/3600):0])}
+function chart(id,d,i,lo,hi,col,rg=range){const e=$(id),W=e.clientWidth||340,H=170,L=42,B=22;if(d.length<2){e.innerHTML=`<text x="${W/2}" y="85" text-anchor="middle">Not enough readings yet</text>`;return}
+  const v=d.map(x=>x[i]);lo=lo??Math.min(0,...v);hi=hi??Math.max(0,...v);if(hi-lo<10){hi+=5;lo-=5}const x0=d[0][0],x1=d[d.length-1][0],X=t=>L+(t-x0)/(x1-x0||1)*(W-L-6),Y=q=>8+(hi-q)/(hi-lo)*(H-B-12),gap=rg==='live'?15e3:(rg==='24'?11:61)*6e4;let p='',q=null;for(const s of d){p+=(q&&s[0]-q[0]<=gap&&!q[3]?'L':'M')+X(s[0]).toFixed(1)+' '+Y(s[i]).toFixed(1);q=s}
+  const fm=t=>new Date(t).toLocaleString([],rg==='live'||rg==='24'?{hour:'numeric',minute:'2-digit'}:{day:'numeric',month:'short'}),g=lo<0&&hi>0?[hi,0,lo]:[hi,(hi+lo)/2,lo];
+  e.innerHTML=g.map(n=>`<line x1="${L}" x2="${W-6}" y1="${Y(n)}" y2="${Y(n)}" stroke="#36363b"/>`).join('')+g.filter((n,j)=>j!==1||Math.min(Y(n)-Y(hi),Y(lo)-Y(n))>14).map(n=>`<text x="${L-6}" y="${Y(n)+4}" text-anchor="end">${Math.round(n)}</text>`).join('')+`<path d="${p}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/><text x="${L}" y="${H-4}">${fm(x0)}</text><text x="${W-6}" y="${H-4}" text-anchor="end">${fm(x1)}</text>`}
+function hist(){for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.r===range);const d=series();chart('c1',d,1,0,100,'#45cf82');chart('c2',d,2,null,null,'#ff9a4d');
+  const o=new Map();for(const m of store().mins){const k=new Date(m[0]*6e4).toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'}),e=o.get(k)||[0,0,0];e[0]+=m[7];e[1]+=m[8];e[2]+=m[1];o.set(k,e)}
+  $('days').innerHTML=[...o].reverse().slice(0,14).map(([k,e])=>`<tr><td>${esc(k)}</td><td class="in">${f1(e[0],0)}</td><td class="out">${f1(e[1],0)}</td><td>${f1(e[2]/3600)} h</td></tr>`).join('')||'<tr><td colspan="4">Nothing recorded yet</td></tr>'}
+const LAB=['Fridge','Starlink','PS5','Projector','Inverter','Engine','Other'];$('labs').innerHTML=LAB.map(n=>`<button data-l="${n}">${n}</button>`).join('');
+function more(){const s=store();$('ev').innerHTML=s.ev.slice(0,25).map(([t,x,b])=>`<div class="${b?'bad':''}"><span class="dim">${esc(new Date(t).toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',second:'2-digit'}))}</span><br>${esc(x)}</div>`).join('')||'<p class="dim">Nothing recorded yet.</p>';
+  const all=stats.ok+stats.bad;list('diag',[['Good readings',String(stats.ok)],['Failed readings',String(stats.bad),'Discarded, never shown'],['Replies late or incomplete',String(stats.late)],['Lost connections',String(stats.drops)],['Success rate',all?f1(stats.ok/all*100,0)+'%':'–']]);T('raw',raw.slice(-10).join('\n')||'None yet')}
+const SET=[['reserve','Battery reserve, %',0,60,1],['lowSoc','Low battery alert, %',1,90,1],['gap','Cell gap alert, mV',5,500,5],['hiCell','High cell alert, V',3.3,3.8,.01],['loCell','Low cell alert, V',2.4,3.2,.01],['hot','High temperature alert, °C',30,70,1]];
+$('set').innerHTML=SET.map(([k,n,a,b,s])=>`<label for="set-${k}">${n}<input id="set-${k}" type="number" inputmode="decimal" min="${a}" max="${b}" step="${s}" value="${+set[k]}"></label>`).join('');
+
+/* ---------- actions ---------- */
+const copy=async(t,b)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent=o,1800)};
+$('connect').onclick=pick;$('demoB').onclick=startDemo;$('demo2').onclick=()=>{mode==='demo'?stop():startDemo();draw()};$('dis').onclick=()=>{stop();draw()};
+$('nav').onclick=e=>{const k=e.target.dataset.k;if(k){try{history.replaceState(null,'','#'+k)}catch{}show(k)}};addEventListener('hashchange',()=>show(location.hash.slice(1)));
+$('seg').onclick=e=>{if(e.target.dataset.r){range=e.target.dataset.r;hist()}};
+$('pre').onclick=e=>{const p=PRE[e.target.dataset.i];if(p){$('pW').value=p[1];plan(cur)}};$('pW').oninput=$('pH').oninput=()=>plan(cur);
+$('labs').onclick=e=>{const n=e.target.dataset.l;if(!n)return;if(mode==='off'){say('Connect to the battery first, so the label has a reading with it.');return}event(n+' switched on or off, battery at '+(fresh()?f1(cur.w,0)+' W':'no current reading'));more()};
+$('set').onchange=e=>{const s=SET.find(x=>'set-'+x[0]===e.target.id),v=+e.target.value;if(!s)return;if(e.target.value!==''&&v>=s[2]&&v<=s[3]){set[s[0]]=v;save('set',set);if(cur)check(cur)}else e.target.value=set[s[0]];draw()};
+$('csv').onclick=e=>copy('time,seconds_recorded,percent,volts,ah_in,ah_out,wh_in,wh_out,source\n'+store().mins.filter(m=>m[4]).map(m=>[new Date(m[0]*6e4).toISOString(),m[1],f1(m[2]/m[4]),f1(m[3]/m[4],2),...m.slice(5).map(x=>x.toFixed(4)),mode==='demo'?'DEMO':'battery'].join()).join('\n'),e.target);
+$('cpy').onclick=e=>copy('Van Power Pro log\n'+JSON.stringify(stats)+'\n'+raw.join('\n'),e.target);
+let sure=0;$('wipe').onclick=e=>{const b=e.target;if(mode==='demo'){say('Demo history is never saved.');return}if(Date.now()-sure>4000){sure=Date.now();b.textContent='Tap again to delete';setTimeout(()=>b.textContent='Clear history',4000);return}sure=0;real.mins=[];real.peak={};save('min',[]);save('peak',{});b.textContent='Clear history';draw()};
+addEventListener('pagehide',()=>{if(mode==='live'){save('min',real.mins);save('peak',real.peak)}});
+const roC=new ResizeObserver(()=>tab==='history'&&hist());roC.observe($('c1'));setInterval(draw,1000);
+if(!navigator.bluetooth){startDemo();say('This browser cannot use Bluetooth, so this is the demo. For live readings, open the app’s own link in Bluefy.')}
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
