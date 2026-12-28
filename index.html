@@ -51,7 +51,8 @@ header{background:var(--bg);position:sticky;top:0;z-index:4;border-bottom:1px so
 .net{text-align:center;font-size:27px;font-weight:680;margin:4px 0 0}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
 .three div{background:var(--panel);border-radius:18px;padding:12px 4px;text-align:center}.three b{display:block;font-size:24px;font-weight:680}
-.card{background:var(--panel);border-radius:18px;padding:14px 16px;margin:12px 0 0}.cardh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.cardh h2{margin:0}.wide{width:100%;margin-top:2px;scroll-margin-top:76px}
+.card{background:var(--panel);border-radius:18px;padding:14px 16px;margin:12px 0 0}.cardh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.cardh h2{margin:0}.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:66px;padding:6px 4px;background:#26262C;font-weight:600;font-size:15px}.tiles span{font-size:13px;font-weight:400;color:var(--dim)}.tiles [aria-pressed=true]{background:#143425;border-color:var(--in);color:var(--in);box-shadow:0 0 12px rgba(67,232,155,.22)}.tiles [aria-pressed=true] span{color:#A9EFCB}
+#runBig{font-size:29px;font-weight:720;line-height:1.15;margin:16px 0 4px}#runBig:empty,#runSub:empty{display:none}.ed{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:8px;color:var(--dim);font-size:14.5px}
 #hero{text-align:center;padding:5vh 0 0}h1 span{color:var(--red);font-weight:500}#hero h2{font-size:33px;line-height:1.05;margin:22px 0 22px;font-weight:800;transform:scaleX(1.14)}#hero h2 span{display:block;font-size:23px;font-weight:400;letter-spacing:.2em;text-indent:.2em;color:var(--red)}.vs{display:flex;justify-content:center;gap:10px;margin:18px 0 0}.vs>*{background:#232329;border-radius:12px;padding:9px 13px;font-weight:500}.vs span{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}#hero .sub{font-size:12px;letter-spacing:.09em;color:var(--dim);margin:0}#hero .tg{font-size:21px;margin:22px 0 26px}#hero button{display:block;width:100%;max-width:340px;margin:0 auto 12px}
 main>section>*{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}
 details.more{background:var(--panel);border-radius:18px;margin-top:12px;scroll-margin-top:76px}details.more>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;padding:8px 16px;font-weight:600}summary::-webkit-details-marker{display:none}details>summary::after{content:"";flex:none;width:8px;height:8px;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}details[open]>summary::after{transform:rotate(225deg)}details.more>.in2{padding:0 16px 14px}details.more .list{padding:0;border-radius:0}
@@ -74,13 +75,12 @@ details.more{background:var(--panel);border-radius:18px;margin-top:12px;scroll-m
 </svg>
 <p class="net" id="net">Waiting for a reading</p><p class="dim" style="text-align:center;margin:2px 0 0" id="netS"></p>
 <details id="ins" hidden><summary><i></i><span id="insT"></span></summary><p class="small dim" id="insW"></p></details>
+<div class="card" id="runC"><h2 style="margin:0 0 2px">Can I run it?</h2><p class="small dim" style="margin:0 0 12px">Tap everything you want running.</p>
+<div class="tiles" id="pick"></div><div aria-live="polite"><p id="runBig"></p><p class="dim small" id="runSub"></p></div>
+<details><summary class="ed">Change the watts</summary><div class="set" id="wts"></div><p class="small dim">These start as rough guesses. Check the label on your gear, or switch one thing on and see how much the live number goes up.</p></details></div>
 <div class="card"><div class="cardh" style="align-items:center"><h2 id="lgH">Live power</h2><div class="sw" id="sw" role="group" aria-label="Graph units"><button data-u="w" aria-pressed="true">Watts</button><button data-u="a" aria-pressed="false">Amps</button></div></div>
 <div class="gw"><div class="gl"><span id="lgM">–</span><span id="lgN"></span></div><canvas id="lg" role="img" aria-label="Live graph. Green is charging, orange is using."></canvas><div class="gl"><span id="lgA"></span><span>Now</span></div></div></div>
 <div class="three"><div><b id="oV">–</b><span class="tag">Volts</span></div><div><b id="oA">–</b><span class="tag">Amps</span></div><div><b id="oT">–</b><span class="tag">Battery</span></div></div>
-<button class="go wide" id="can" aria-expanded="false" aria-controls="canD">Can I run it?</button>
-<div class="card" id="canD" style="scroll-margin-top:76px" hidden><div>
-<div class="row"><label for="pW" class="small dim">Watts <input id="pW" type="number" inputmode="numeric" min="1" max="1200" value="200" style="width:92px"></label><label for="pH" class="small dim">Hours <input id="pH" type="number" inputmode="decimal" min="0.1" max="240" step="0.5" value="3" style="width:84px"></label></div>
-<div class="row" id="pre" style="margin-top:10px"></div><p id="plan"></p><p class="small dim">Button wattages are starting guesses. Change the number to suit your gear.</p></div></div>
 <details class="more"><summary>How long it will last</summary><div class="in2"><div class="list" id="run"></div><p class="small dim" id="runN"></p></div></details>
 </div>
 </section>
@@ -123,7 +123,6 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:righ
 
 <style>#ev div{font-size:14.5px;padding:9px 0;border-bottom:1px solid var(--line)}#raw{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,Menlo,monospace;background:var(--panel);border-radius:10px;padding:12px;margin:8px 0}.set label{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:8px 0;border-bottom:1px solid var(--line)}.set input{width:104px;text-align:right}</style>
 <section id="s-more" hidden>
-<h2>Label what is running</h2><p class="small dim">Tap when you switch something on or off. The labels are saved with the power reading, ready for appliance recognition later.</p><div class="row" id="labs"></div>
 <h2>Events</h2><div id="ev"></div>
 <details class="more"><summary>Connection health</summary><div class="in2"><div class="list" id="diag"></div></div></details>
 <details class="more"><summary>Raw messages</summary><div class="in2"><div id="raw">None yet</div><button id="cpy">Copy for troubleshooting</button></div></details>
@@ -169,6 +168,10 @@ const pulseSpeed=w=>w>0?Math.min(130,14+3.2*Math.sqrt(w)):0;
 /* Latest clear change in what the van uses: median of 3 readings before against 3 after. pts: [time, watts]; discharging only. */
 function useStep(p,min=15){const med=a=>[...a].sort((x,y)=>x-y)[1],at=i=>{const q=p.slice(i-3,i+3);if(q.length<6||q.some(x=>x[1]>=0)||q.some((x,j)=>j&&x[0]-q[j-1][0]>15e3))return 0;return med(q.slice(0,3).map(x=>-x[1]))-med(q.slice(3).map(x=>-x[1]))};
   for(let i=p.length-3;i>=3;i--){let d=at(i);if(Math.abs(d)<min)continue;while(i>3&&Math.abs(at(i-1))>Math.abs(d)){i--;d=at(i)}return{w:-d,t:p[i][0]}}return null}
+/* Hours until the reserve. items: [watts, isMains]; mains gear loses about 10% in the inverter. */
+function runHours(rem,cap,cells,reserve,items){const w=items.reduce((t,[x,ac])=>t+(ac?x/.9:x),0),wh=(rem-cap*reserve/100)*cells*3.2;return{w,h:w>0?Math.max(0,wh)/w:null}}
+/* Rough on purpose: an estimate should not look exact. */
+const rough=h=>h<1?'under an hour':h<10?(x=>x===1?'1 hour':String(x).replace(/^(\d+)\.5$/,'$1½')+' hours')(Math.floor(h*2)/2):h<48?Math.floor(h)+' hours':(x=>String(x).replace(/^(\d+)\.5$/,'$1½')+' days')(Math.floor(h/12)/2);
 function parseCells(f){const c=[];if(f[3]%2)throw Error('Cell reply was the wrong size');for(let i=0;i<f[3];i+=2)c.push(u16(f,4+i)/1000);if(!c.length||c.some(v=>v<1||v>5))throw Error('Cell values were outside a believable range');return c}
 /* A charging session is a run of minutes averaging over 1 A in, joined across gaps of up to 3 minutes. */
 function sessions(mins){const o=[];let c=null;for(const m of mins){if(!m[1]||(m[5]-m[6])/(m[1]/3600)<1)continue;if(!c||m[0]-c.end>3){c={start:m[0],end:m[0],sec:0,ah:0,wh:0};o.push(c)}c.end=m[0];c.sec+=m[1];c.ah+=m[5]-m[6];c.wh+=m[7]-m[8]}return o}
@@ -299,9 +302,13 @@ function runs(r){const s=store(),now=Date.now(),use=r?r.rem-r.cap*set.reserve/10
   const w=[[1,'Last hour'],[6,'Last 6 hours'],[24,'Last 24 hours'],[48,'Last 48 hours'],[168,'Last 7 days']];
   for(const[h,n]of w){const a=average(s.mins,h,now),c=Math.round(a.cover*100);rows.push(a.cover>=.6&&a.amps>.02?[n,hm(use/a.amps),f1(a.amps)+' A average · '+c+'% recorded · '+(a.cover>=.9?'high':'medium')+' confidence']:[n,'Not enough data',c+'% recorded, needs 60%'])}
   list('run',rows);T('runN','Estimated down to your '+set.reserve+'% reserve. Averages skip time spent charging, because the van’s own use is hidden then.')}
-const PRE=[['Fridge running',36],['Starlink Mini',30],['PS5 Pro',200],['Projector',100]];$('pre').innerHTML=PRE.map((p,i)=>`<button data-i="${i}">${p[0]}</button>`).join('');
-function plan(r){const w=+$('pW').value,h=+$('pH').value;if(!r){T('plan','Connect or start the demo to see the effect on your battery.');return}if(!(w>0&&h>0)){T('plan','Enter watts and hours.');return}
-  const nv=r.n*3.2,end=r.pct-w*h/(nv*r.cap)*100,most=(r.pct-set.reserve)/100*nv*r.cap/w;T('plan',end>=set.reserve?`Yes. That uses about ${f1(w*h,0)} Wh and leaves about ${f1(end,0)}%, before anything else running.`:`Not for that long. You would reach your ${set.reserve}% reserve after about ${hm(most)}.`)}
+const GEAR=[['Fridge',36,0],['Starlink',30,0],['PS5',200,1],['Projector',100,1],['Inverter',10,0],['Other',50,0]];let gear={on:[],w:{},...load('gear',{})};const gw=g=>gear.w[g[0]]??g[1];
+$('pick').innerHTML=GEAR.map(g=>`<button data-g="${g[0]}" aria-pressed="false">${g[0]}<span></span></button>`).join('');$('wts').innerHTML=GEAR.map(g=>`<label for="w-${g[0]}">${g[0]==='Inverter'?'Inverter by itself':g[0]}, watts<input id="w-${g[0]}" type="number" inputmode="numeric" min="1" max="3000" value="${gw(g)}"></label>`).join('');
+const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
+function plan(r){for(const b of $('pick').children){const g=GEAR.find(x=>x[0]===b.dataset.g),n=gw(g)+' W',on=String(gear.on.includes(g[0]));if(b.getAttribute('aria-pressed')!==on)b.setAttribute('aria-pressed',on);if(b.lastChild.textContent!==n)b.lastChild.textContent=n}
+  const L=GEAR.filter(g=>gear.on.includes(g[0]));if(!L.length){T('runBig','');T('runSub','');return}if(!r){T('runBig','');T('runSub','Waiting for a battery reading.');return}
+  const q=runHours(r.rem,r.cap,r.n,set.reserve,L.map(g=>[gw(g),g[2]]));if(q.h<=0){T('runBig','Already at your '+set.reserve+'%');T('runSub','Charge the battery before running these.');return}
+  T('runBig','About '+rough(q.h));T('runSub','Until the battery is at '+set.reserve+'%, with '+join(L.map(g=>g[0]))+' running non-stop. Estimated '+f1(q.w,0)+' W'+(L.some(g=>g[2])?', including inverter losses':'')+'.'+(r.a>.5?' Charging is not counted.':L.some(g=>g[0]==='Fridge')?' The fridge switches on and off, so it could last longer.':''))}
 function batt(r){const c=r?.cells;if(!c){$('cells').innerHTML='';$('bl').innerHTML='';T('gapS','');T('gap',r?'Cell voltages were not readable this time.':'No reading yet.')}else{const hi=Math.max(...c),lo=Math.min(...c),g=(hi-lo)*1e3,av=c.reduce((x,y)=>x+y)/c.length,dv=c.map(v=>(v-av)*1e3);
     $('cells').innerHTML=c.map((v,i)=>{const n=Math.max(1,Math.round(lev(v)*10)),on=r.bal>>i&1;return`<div class="${on?'bal':''}"><span class="cap"></span><div class="can">${Array.from({length:10},(_,j)=>`<i${9-j<n?` style="background:${cellCol(v)}"`:''}></i>`).join('')}</div><b>${f1(v,3)}</b><span class="tag">Cell ${i+1}</span><br><span class="tag">${on?'Balancing':cellWord(v)}</span></div>`}).join('');
     T('gapS',f1(g,0)+' mV apart');$('gapS').className=g>=set.gap?'bad':'in';
@@ -327,7 +334,6 @@ function chart(id,d,i,lo,hi,col,rg=range){const e=$(id),W=e.clientWidth||340,H=1
 function hist(){for(const b of $('seg').children)b.setAttribute('aria-pressed',b.dataset.r===range);const d=series();chart('c1',d,1,0,100,'#43E89B');chart('c2',d,2,null,null,'split');
   const o=new Map();for(const m of store().mins){const k=new Date(m[0]*6e4).toLocaleDateString([],{weekday:'short',day:'numeric',month:'short'}),e=o.get(k)||[0,0,0];e[0]+=m[7];e[1]+=m[8];e[2]+=m[1];o.set(k,e)}
   $('days').innerHTML=[...o].reverse().slice(0,14).map(([k,e])=>`<tr><td>${esc(k)}</td><td class="in">${f1(e[0],0)}</td><td class="out">${f1(e[1],0)}</td><td>${f1(e[2]/3600)} h</td></tr>`).join('')||'<tr><td colspan="4">Nothing recorded yet</td></tr>'}
-const LAB=['Fridge','Starlink','PS5','Projector','Inverter','Engine','Other'];$('labs').innerHTML=LAB.map(n=>`<button data-l="${n}">${n}</button>`).join('');
 function more(){const s=store();$('ev').innerHTML=s.ev.slice(0,25).map(([t,x,b])=>`<div class="${b?'bad':''}"><span class="dim">${esc(new Date(t).toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit',second:'2-digit'}))}</span><br>${esc(x)}</div>`).join('')||'<p class="dim">Nothing recorded yet.</p>';
   const all=stats.ok+stats.bad;list('diag',[['Good readings',String(stats.ok)],['Failed readings',String(stats.bad),'Discarded, never shown'],['Replies late or incomplete',String(stats.late)],['Lost connections',String(stats.drops)],['Success rate',all?f1(stats.ok/all*100,0)+'%':'–']]);T('raw',raw.slice(-10).join('\n')||'None yet')}
 const SET=[['reserve','Battery reserve, %',0,60,1],['lowSoc','Low battery alert, %',1,90,1],['gap','Cell gap alert, mV',5,500,5],['hiCell','High cell alert, V',3.3,3.8,.01],['loCell','Low cell alert, V',2.4,3.2,.01],['hot','High temperature alert, °C',30,70,1]];
@@ -336,12 +342,11 @@ $('set').innerHTML=SET.map(([k,n,a,b,s])=>`<label for="set-${k}">${n}<input id="
 /* ---------- actions ---------- */
 const copy=async(t,b)=>{const o=b.textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch{b.textContent='Copy was blocked'}setTimeout(()=>b.textContent=o,1800)};
 $('connect').onclick=pick;$('demoB').onclick=startDemo;$('demo2').onclick=()=>{mode==='demo'?stop():startDemo();draw()};$('dis').onclick=()=>{stop();draw()};
-$('can').onclick=()=>{const h=$('canD').hidden=!$('canD').hidden;$('can').setAttribute('aria-expanded',!h);if(!h)$('can').scrollIntoView()};
 $('sw').onclick=e=>{const u=e.target.dataset.u;if(!u)return;unit=u;for(const b of $('sw').children)b.setAttribute('aria-pressed',b.dataset.u===u);liveGraph()};
 $('nav').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){try{history.replaceState(null,'','#'+k)}catch{}show(k)}};addEventListener('hashchange',()=>show(location.hash.slice(1)));
 $('seg').onclick=e=>{if(e.target.dataset.r){range=e.target.dataset.r;hist()}};
-$('pre').onclick=e=>{const p=PRE[e.target.dataset.i];if(p){$('pW').value=p[1];plan(cur)}};$('pW').oninput=$('pH').oninput=()=>plan(cur);
-$('labs').onclick=e=>{const n=e.target.dataset.l;if(!n)return;if(mode==='off'){say('Connect to the battery first, so the label has a reading with it.');return}event(n+' switched on or off, battery at '+(fresh()?f1(cur.w,0)+' W':'no current reading'));more()};
+$('pick').onclick=e=>{const n=e.target.closest('button')?.dataset.g;if(!n)return;const on=!gear.on.includes(n);gear.on=on?[...gear.on,n]:gear.on.filter(x=>x!==n);save('gear',gear);event(n+(on?' picked':' unpicked')+(fresh()?', '+(cur.w<0?'using ':'charging ')+f1(Math.abs(cur.w),0)+' W at the time':''));plan(cur)};
+$('wts').onchange=e=>{const n=e.target.id.slice(2),v=Math.round(+e.target.value);if(v>=1&&v<=3000){gear.w[n]=v;save('gear',gear)}e.target.value=gw(GEAR.find(g=>g[0]===n));plan(cur)};
 $('set').onchange=e=>{const s=SET.find(x=>'set-'+x[0]===e.target.id),v=+e.target.value;if(!s)return;if(e.target.value!==''&&v>=s[2]&&v<=s[3]){set[s[0]]=v;save('set',set);if(cur)check(cur)}else e.target.value=set[s[0]];draw()};
 $('csv').onclick=e=>copy('time,seconds_recorded,percent,volts,ah_in,ah_out,wh_in,wh_out,source\n'+store().mins.filter(m=>m[4]).map(m=>[new Date(m[0]*6e4).toISOString(),m[1],f1(m[2]/m[4]),f1(m[3]/m[4],2),...m.slice(5).map(x=>x.toFixed(4)),mode==='demo'?'DEMO':'battery'].join()).join('\n'),e.target);
 $('cpy').onclick=e=>copy('Power Pro log\n'+JSON.stringify(stats)+'\n'+raw.join('\n'),e.target);
