@@ -51,9 +51,9 @@ header{background:var(--bg);position:sticky;top:0;z-index:4;border-bottom:1px so
 .net{text-align:center;font-size:27px;font-weight:680;margin:4px 0 0}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
 .three div{background:var(--panel);border-radius:18px;padding:12px 4px;text-align:center}.three b{display:block;font-size:24px;font-weight:680}
-.card{background:var(--panel);border-radius:18px;padding:14px 16px;margin:12px 0 0}.cardh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.cardh h2{margin:0}#sheet{width:100%;max-width:620px;height:100%;max-height:100%;margin:0 auto;border:0;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--ink);overscroll-behavior:contain}#sheet::backdrop{background:#000}.sh{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:14px 0 12px}.sh h2{margin:0}.sh .go{min-height:46px;font-size:17px;padding:6px 20px}#sheetN{color:var(--in)}#find{width:100%;font-size:17px}
+.card{background:var(--panel);border-radius:18px;padding:14px 16px;margin:12px 0 0}.cardh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.cardh h2{margin:0}#sheet{width:100%;max-width:620px;height:100%;max-height:100%;margin:0 auto;border:0;padding:0 16px calc(24px + env(safe-area-inset-bottom,0px));background:var(--bg);color:var(--ink);overscroll-behavior:contain}#sheet::backdrop{background:#000}.sh{position:sticky;top:0;z-index:2;background:var(--bg);padding:14px 0 10px}.shr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}#tabs button{flex:1;font-size:15px}.fv{background:var(--panel);border-radius:16px;padding:12px 12px 12px 14px;margin-bottom:9px}.ft,.fb{display:flex;justify-content:space-between;align-items:center;gap:8px}.ft b{font-weight:600;display:block}.ft span{font-size:13px;color:var(--dim)}.ft .ok{color:var(--in)}.ft button{background:none;border:0;color:var(--dim);min-width:44px;padding:0}.fb{margin-top:10px}.fb label{font-size:13px;color:var(--dim)}.fb input{width:74px;padding:8px 6px;text-align:center;color:var(--ink);background:#101014}.fb .st button{background:#2A2A31;border-color:var(--line)}.ms{background:rgba(125,183,255,.12);border-color:rgba(125,183,255,.4);color:var(--smart);padding:8px 12px}#meas{width:calc(100% - 32px);max-width:420px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);padding:22px;text-align:center}#meas::backdrop{background:rgba(0,0,0,.75)}#meas h2{margin:0;font-size:16px;color:var(--dim);font-weight:500}#mBig{font-size:30px;font-weight:720;line-height:1.15;margin:18px 0 8px}#mSub{min-height:96px}#meas button{width:100%;margin-top:10px}#meas #mX{background:none}.sh h2{margin:0}.sh .go{min-height:46px;font-size:17px;padding:6px 20px}#sheetN{color:var(--in)}#find{width:100%;font-size:17px;margin-top:10px}.plus{border-style:dashed!important;background:none!important}.it [aria-pressed=true]{background:none;border-color:transparent;color:var(--in);padding-inline:6px}.it button{white-space:nowrap}
 #sheet h3{font-size:14px;font-weight:600;color:var(--dim);margin:22px 0 8px}.it{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel);border:1px solid var(--panel);border-radius:14px;padding:9px 10px 9px 14px;margin-bottom:7px}.it.on{background:#143425;border-color:var(--in)}.it>div:first-child{flex:1}.it b{font-weight:600;display:block;line-height:1.3}.it span{font-size:13px;color:var(--dim)}.it.on span{color:#A9EFCB}.it button{background:#2A2A31;min-width:62px}.st{display:flex;align-items:center;gap:8px}.st b{min-width:18px;text-align:center}.st button{min-width:46px;font-size:21px;padding:0;background:#0F2A1D;border-color:#2C6B4C}#ownF{display:grid;grid-template-columns:minmax(0,1fr) 92px auto;gap:8px}
-.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:66px;padding:6px 4px;background:#26262C;font-weight:600;font-size:15px}.tiles span{font-size:13px;font-weight:400;color:var(--dim)}.tiles [aria-pressed=true]{background:#143425;border-color:var(--in);color:var(--in);box-shadow:0 0 12px rgba(67,232,155,.22)}.tiles [aria-pressed=true] span{color:#A9EFCB}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tiles button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:70px;padding:6px 4px;background:#26262C;font-weight:600;font-size:14.5px;line-height:1.2}.tiles span{font-size:13px;font-weight:400;color:var(--dim)}.tiles [aria-pressed=true]{background:#143425;border-color:var(--in);color:var(--in);box-shadow:0 0 12px rgba(67,232,155,.22)}.tiles [aria-pressed=true] span{color:#A9EFCB}
 #runBig{font-size:29px;font-weight:720;line-height:1.15;margin:16px 0 4px}#runBig:empty,#runSub:empty{display:none}.ed{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:8px;color:var(--dim);font-size:14.5px}
 #hero{text-align:center;padding:5vh 0 0}h1 span{color:var(--red);font-weight:500}#hero h2{font-size:33px;line-height:1.05;margin:22px 0 22px;font-weight:800;transform:scaleX(1.14)}#hero h2 span{display:block;font-size:23px;font-weight:400;letter-spacing:.2em;text-indent:.2em;color:var(--red)}.vs{display:flex;justify-content:center;gap:10px;margin:18px 0 0}.vs>*{background:#232329;border-radius:12px;padding:9px 13px;font-weight:500}.vs span{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--dim)}#hero .sub{font-size:12px;letter-spacing:.09em;color:var(--dim);margin:0}#hero .tg{font-size:21px;margin:22px 0 26px}#hero button{display:block;width:100%;max-width:340px;margin:0 auto 12px}
 main>section>*{animation:rise .35s ease-out}@keyframes rise{from{opacity:0;transform:translateY(6px)}}
@@ -77,9 +77,8 @@ details.more{background:var(--panel);border-radius:18px;margin-top:12px;scroll-m
 </svg>
 <p class="net" id="net">Waiting for a reading</p><p class="dim" style="text-align:center;margin:2px 0 0" id="netS"></p>
 <details id="ins" hidden><summary><i></i><span id="insT"></span></summary><p class="small dim" id="insW"></p></details>
-<div class="card" id="runC"><h2 style="margin:0 0 2px">Can I run it?</h2><p class="small dim" style="margin:0 0 12px">Tap everything you want running. Other has more gear.</p>
-<div class="tiles" id="pick"></div><div aria-live="polite"><p id="runBig"></p><p class="dim small" id="runSub"></p></div>
-<details><summary class="ed">Change the watts</summary><div class="set" id="wts"></div><p class="small dim">These start as rough guesses. Check the label on your gear, or switch one thing on and see how much the live number goes up. The fridge is an all-day average, and hot days use more.</p></details></div>
+<div class="card" id="runC"><h2 style="margin:0 0 2px">Can I run it?</h2><p class="small dim" style="margin:0 0 12px">Your favourites. Tap what you want running.</p>
+<div class="tiles" id="pick"></div><div aria-live="polite"><p id="runBig"></p><p class="dim small" id="runSub"></p></div><button class="wide" id="favB" style="margin-top:14px;width:100%">★ Favourites and measure</button></div>
 <div class="card"><div class="cardh" style="align-items:center"><h2 id="lgH">Live power</h2><div class="sw" id="sw" role="group" aria-label="Graph units"><button data-u="w" aria-pressed="true">Watts</button><button data-u="a" aria-pressed="false">Amps</button></div></div>
 <div class="gw"><div class="gl"><span id="lgM">–</span><span id="lgN"></span></div><canvas id="lg" role="img" aria-label="Live graph. Green is charging, orange is using."></canvas><div class="gl"><span id="lgA"></span><span>Now</span></div></div></div>
 <div class="three"><div><b id="oV">–</b><span class="tag">Volts</span></div><div><b id="oA">–</b><span class="tag">Amps</span></div><div><b id="oT">–</b><span class="tag">Battery</span></div></div>
@@ -135,10 +134,11 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:righ
 </section>
 </main>
 <style>nav{position:fixed;inset:auto 0 0 0;background:#0E0E11;border-top:1px solid var(--line);display:flex;justify-content:center;padding:4px 6px env(safe-area-inset-bottom,0px);z-index:5}nav button{flex:1;max-width:130px;background:none;border:0;border-radius:12px;min-height:58px;padding:6px 0 7px;font-size:12.5px;color:var(--dim);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}nav [aria-current=page]{color:var(--ink);font-weight:650}nav [aria-current=page] svg{color:var(--red)}</style>
-<dialog id="sheet" aria-labelledby="sheetT"><div class="sh"><div><h2 id="sheetT">Add your gear</h2><span class="small" id="sheetN"></span></div><button class="go" id="sheetX">Done</button></div>
-<input id="find" type="search" placeholder="Search, like kettle or laptop" aria-label="Search gear"><div id="items"></div>
-<h3>Add your own</h3><form id="ownF"><input id="ownN" placeholder="Name" aria-label="Name" maxlength="30" required><input id="ownW" type="number" inputmode="numeric" min="1" max="3000" placeholder="Watts" aria-label="Watts" required><button>Add</button></form>
-<p class="small dim">Watts are typical figures from Australian sellers and published guides, checked December 2026. Your gear may differ, so check its label. If the label only shows amps, multiply by 12.</p><button id="clr">Clear everything here</button></dialog>
+<dialog id="sheet" aria-labelledby="sheetT"><div class="sh"><div class="shr"><h2 id="sheetT">My gear</h2><button class="go" id="sheetX">Done</button></div><div class="sw" id="tabs"><button data-s="fav">★ Favourites</button><button data-s="all">All devices</button></div>
+<input id="find" type="search" placeholder="Search, like kettle or laptop" aria-label="Search devices"></div><div id="items"></div>
+<div id="ownB"><h3>Not in the list?</h3><form id="ownF"><input id="ownN" placeholder="Name" aria-label="Name" maxlength="30" required><input id="ownW" type="number" inputmode="numeric" min="1" max="3500" placeholder="Watts" aria-label="Watts" required><button>Add</button></form>
+<p class="small dim">These watts are typical starting figures, not any one brand. Measure yours to replace them. For medical gear, check the label and keep a backup.</p></div></dialog>
+<dialog id="meas" aria-labelledby="mT"><h2 id="mT"></h2><div aria-live="polite"><p id="mBig"></p><p class="dim" id="mSub"></p></div><button class="go" id="mSave" hidden>Save it</button><button id="mAgain" hidden>Try again</button><button id="mX">Close</button></dialog>
 <nav id="nav" aria-label="Sections"></nav>
 
 <script id="core">
@@ -178,6 +178,11 @@ function useStep(p,min=15){const med=a=>[...a].sort((x,y)=>x-y)[1],at=i=>{const 
 function runHours(rem,cap,cells,reserve,items){const nv=cells*3.2,spare=Math.max(0,(rem-cap*reserve/100)*nv);let w=0,once=0;for(const i of items){const q=i.q||1,k=i.ac?.9:1;i.wh?once+=i.wh*q/k:w+=i.w*q/k}return{w,once,spare,pct:once/(cap*nv)*100,h:w>0?Math.max(0,spare-once)/w:null}}
 /* Rough on purpose: an estimate should not look exact. */
 const rough=h=>h<1?'under an hour':h<10?(x=>x===1?'1 hour':String(x).replace(/^(\d+)\.5$/,'$1½')+' hours')(Math.floor(h*2)/2):h<48?Math.floor(h)+' hours':(x=>String(x).replace(/^(\d+)\.5$/,'$1½')+' days')(Math.floor(h/12)/2);
+/* Work out one appliance from the battery's total. w: battery watts in time order, minus = using. Needs 3 steady readings, then a change that lasts. */
+function meter(w){const med=a=>[...a].sort((x,y)=>x-y)[a.length>>1];let base=null;for(let i=0;i<w.length;i++){
+    if(base!==null&&i+1<w.length){const a=w[i]-base,b=w[i+1]-base;if(Math.abs(a)>=4&&Math.abs(b)>=4&&a*b>0){const q=w.slice(i+2,i+7);return q.length<5?{step:'settle',n:q.length}:{step:'done',on:b<0,w:Math.abs(med(q)-base)}}}
+    if(i>1){const t=w.slice(i-2,i+1),m=med(t);if(Math.max(...t)-Math.min(...t)<=Math.max(4,Math.abs(m)*.06)&&(base===null||Math.abs(m-base)<4))base=m}}
+  return base===null?{step:'steady'}:{step:'wait',base}}
 function parseCells(f){const c=[];if(f[3]%2)throw Error('Cell reply was the wrong size');for(let i=0;i<f[3];i+=2)c.push(u16(f,4+i)/1000);if(!c.length||c.some(v=>v<1||v>5))throw Error('Cell values were outside a believable range');return c}
 /* A charging session is a run of minutes averaging over 1 A in, joined across gaps of up to 3 minutes. */
 function sessions(mins){const o=[];let c=null;for(const m of mins){if(!m[1]||(m[5]-m[6])/(m[1]/3600)<1)continue;if(!c||m[0]-c.end>3){c={start:m[0],end:m[0],sec:0,ah:0,wh:0};o.push(c)}c.end=m[0];c.sec+=m[1];c.ah+=m[5]-m[6];c.wh+=m[7]-m[8]}return o}
@@ -186,7 +191,7 @@ function average(mins,hours,now){let sec=0,ds=0,ah=0;const from=now/6e4-hours*60
 </script>
 <script>
 {
-const VER='1.3',$=i=>document.getElementById(i),T=(i,t)=>{const e=$(i);if(e.textContent!==t)e.textContent=t},esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const VER='1.4',$=i=>document.getElementById(i),T=(i,t)=>{const e=$(i);if(e.textContent!==t)e.textContent=t},esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const f1=(x,d=1)=>x==null||!isFinite(x)?'–':x.toFixed(d).replace(/^-(0(\.0+)?)$/,'$1'),hm=h=>h==null||!isFinite(h)||h<0?'–':h>=72?Math.round(h/24)+' days':Math.floor(h)+' h '+String(Math.floor(h%1*60)).padStart(2,'0')+' min';
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('vpp.'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('vpp.'+k,JSON.stringify(v))}catch{}};
 const DEF={reserve:10,lowSoc:20,gap:50,hiCell:3.65,loCell:2.9,hot:50};
@@ -204,7 +209,7 @@ function take(r){
   if(cur&&Math.sign(Math.round(cur.a))!==Math.sign(Math.round(r.a))&&Math.abs(r.a-cur.a)>1)event(r.a>1?'Charging started at '+f1(r.a)+' A':r.a<-1?'Battery now supplying '+f1(-r.a)+' A':'Current close to zero');
   if(cur)for(const x of r.faults)if(!cur.faults.includes(x))event('Protection: '+x,1);
   if(r.cells){const pk=s.peak;r.cells.forEach((v,i)=>{pk.c??=[];if(!(pk.c[i]>=v))pk.c[i]=v});const g=(Math.max(...r.cells)-Math.min(...r.cells))*1e3;if(!(pk.g>=g)){pk.g=g;pk.gp=r.pct;pk.ga=r.a;pk.gt=now}}
-  live.push(r);if(live.length>900)live.shift();cur=r;last=now;sess??={t:now};
+  live.push(r);if(live.length>900)live.shift();cur=r;last=now;if(ms)setTimeout(msDraw);sess??={t:now};
   if(mode==='live'&&now-dirty>2e4){dirty=now;save('min',s.mins);save('peak',s.peak)}
   check(r);draw();
 }
@@ -308,32 +313,208 @@ function runs(r){const s=store(),now=Date.now(),use=r?r.rem-r.cap*set.reserve/10
   const w=[[1,'Last hour'],[6,'Last 6 hours'],[24,'Last 24 hours'],[48,'Last 48 hours'],[168,'Last 7 days']];
   for(const[h,n]of w){const a=average(s.mins,h,now),c=Math.round(a.cover*100);rows.push(a.cover>=.6&&a.amps>.02?[n,hm(use/a.amps),f1(a.amps)+' A average · '+c+'% recorded · '+(a.cover>=.9?'high':'medium')+' confidence']:[n,'Not enough data',c+'% recorded, needs 60%'])}
   list('run',rows);T('runN','Estimated down to your '+set.reserve+'% reserve. Averages skip time spent charging, because the van’s own use is hidden then.')}
-const GEAR=[['Fridge',18,0],['Starlink',30,0],['PS5',200,1],['Projector',100,1],['Inverter',10,0]];/* w = watts, wh = energy for one use, ac = 240V, src: 1 seller or maker figure, 2 published typical figure, 3 estimate. */
-const CAT=[
-['Phones and computers',[['phone','Phone or iPhone',20,'One full charge',2,{wh:20}],['tablet','Tablet or iPad',30,'One full charge',2,{wh:40}],['laptop','Laptop',60,'One full charge',2,{wh:75}],['drone','Drone or camera battery',45,'One charge. Usually 30 to 60 W',2,{wh:45}],['pbank','Power bank, 20,000 mAh',20,'One full charge',3,{wh:85}],['console','Handheld console',20,'While playing',2],['router','Wi-Fi router or modem',10,'Always on',3]]],
-['TV and sleep',[['tv24','12V TV, 24 inch',35,'Englaon models are 24 to 40 W',1],['tv32','12V TV, 32 inch',45,'Varies by model',3],['cpap','CPAP, no humidifier',40,'Usually 30 to 60 W. Check yours carefully',2],['blanket','12V heated blanket',45,'KickAss: 30 to 60 W by heat setting',1]]],
-['Cooling and heating',[['fan','12V fan',15,'Depends on size and speed',3],['heater','Diesel heater',20,'Once warm. More for a few minutes at start-up',2],['aircon','KickAss 12V air conditioner',700,'8000 BTU model',1]]],
-['12V cooking',[['oven72','Travel Buddy oven, small',72,'1 hour',1,{wh:72}],['oven130','KickAss travel oven, 130 W',130,'1 hour',1,{wh:130}],['oven260','KickAss travel oven, 260 W',260,'45 minutes',1,{wh:195}],['airoven','KickAss air oven',350,'30 minutes',1,{wh:175}],['fryer','KickAss 12V air fryer, 3 L',300,'25 minutes',1,{wh:125}],['jaffle','KickAss jaffle maker',340,'10 minutes',1,{wh:57}],['press','KickAss sandwich press',350,'10 minutes',1,{wh:58}],['kettle','12V kettle, 1 L (Hardkorr)',150,'One boil, about 25 minutes',1,{wh:63}],['kettle3','12V fast kettle (Wildtrak)',300,'One boil, about 15 minutes',1,{wh:75}],['coffee','12V coffee pod machine',250,'10 minutes',3,{wh:42}]]],
-['Lights, water and air',[['led','LED camp light',10,'Usually 5 to 15 W',2],['strip','Awning LED strip',16,'About 1.3 A',2],['pump','12V water pump',70,'10 minutes of water',2,{wh:12}],['comp','Air compressor, single (ARB)',275,'20 minutes at tyre pressure',1,{wh:92}],['comp2','Air compressor, twin (ARB)',600,'10 minutes at tyre pressure',1,{wh:100}]]],
-['Fridges, all-day average',[['engel40','Engel 40 L',13,'1.1 A average',1],['engel80','Engel 80 L',24,'2.0 A average',1],['kings60','Kings 60 L',15,'1.25 A average',1],['fr50','Other 50 L fridge',18,'1.5 A average',2],['freezer','Portable fridge as a freezer',30,'About 2.5 A average',2]]],
-['240V, needs an inverter',[['micro','Microwave',1100,'5 minutes',3,{wh:92,ac:1}],['pod','Pod coffee machine',1350,'3 minutes',2,{wh:68,ac:1}],['kett240','240V kettle',1800,'3 minutes',2,{wh:90,ac:1}],['induct','Induction cooktop',1200,'20 minutes',2,{wh:400,ac:1}],['fry240','240V air fryer',1400,'20 minutes',2,{wh:467,ac:1}]]]];
-let gear={on:[],w:{},x:{},own:[],...load('gear',{})};gear.on=gear.on.filter(n=>GEAR.some(g=>g[0]===n));const gw=g=>gear.w[g[0]]??g[1],keep=()=>save('gear',gear);
-const all=()=>[...CAT.flatMap(c=>c[1]),...gear.own.map(o=>[o.id,o.n,o.w,'Added by you',1])],xs=()=>all().filter(i=>gear.x[i[0]]>0);
-$('pick').innerHTML=GEAR.map(g=>`<button data-g="${g[0]}" aria-pressed="false">${g[0]}<span></span></button>`).join('')+'<button data-g="+" aria-pressed="false">Other<span></span></button>';
-$('wts').innerHTML=GEAR.map(g=>`<label for="w-${g[0]}">${g[0]==='Inverter'?'Inverter by itself':g[0]==='Fridge'?'Fridge, average':g[0]}, watts<input id="w-${g[0]}" type="number" inputmode="numeric" min="1" max="3000" value="${gw(g)}"></label>`).join('');
-const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
-function plan(r){const X=xs(),nx=X.reduce((t,i)=>t+gear.x[i[0]],0);for(const b of $('pick').children){const k=b.dataset.g,g=GEAR.find(x=>x[0]===k),n=g?gw(g)+' W':nx?nx+' added':'Choose',on=String(g?gear.on.includes(k):nx>0);if(b.getAttribute('aria-pressed')!==on)b.setAttribute('aria-pressed',on);if(b.lastChild.textContent!==n)b.lastChild.textContent=n}
-  const run=[],once=[],items=[];let big=0;for(const g of GEAR)if(gear.on.includes(g[0])){run.push(g[0]);items.push({w:gw(g),ac:g[2]})}
-  for(const i of X){const q=gear.x[i[0]],e=i[5]||{};(e.wh?once:run).push((q>1?q+' × ':'')+i[1]);items.push({w:i[2],q,...e});if(e.ac)big=Math.max(big,i[2])}
-  const say2=(x,y)=>{T('runBig',x);T('runSub',y)};if(!items.length)return say2('','');if(!r)return say2('','Waiting for a battery reading.');
-  const q=runHours(r.rem,r.cap,r.n,set.reserve,items),tail=(big>=1000?' Needs an inverter bigger than '+big+' W.':'')+(r.a>.5?' Charging is not counted.':'');if(q.spare<=0)return say2('Already at your '+set.reserve+'%','Charge the battery before running these.');
-  if(q.once>q.spare)return say2('Not enough battery','That would take you below your '+set.reserve+'%.');
+/* name | typical watts | a = 240V, mN = minutes a use, eN = watt-hours a full charge, dN = % of the time its motor runs */
+const CAT=(t=>{const o=[];for(const l of t.split('\n')){const f=l.split('|');if(f.length===1){o.push([l,[]]);continue}const i={id:f[0],n:f[1],w:+f[2]};for(const x of f[3].split(' '))if(x==='a')i.ac=1;else if(x)i[x[0]]=+x.slice(1);o[o.length-1][1].push(i)}return o})(`Fridges and ice
+fridge|Portable fridge|45|d40
+freezer|Portable freezer|50|d65
+dual|Dual zone fridge freezer|60|d50
+upright|Upright 12V fridge|60|d45
+cooler|12V cooler box, no compressor|48|
+barf|Bar fridge, 240V|80|a d35
+icemk|Ice maker|120|a m60
+12V cooking
+fryer|Air fryer, 12V|250|m25
+oven|Travel oven, 12V|120|m60
+airoven|Air oven, 12V|300|m30
+jaffle|Jaffle or toastie maker, 12V|340|m10
+press|Sandwich press, 12V|300|m10
+pan|Frying pan, 12V|250|m20
+pcook|Pressure cooker, 12V|180|m40
+rice|Rice cooker, 12V|200|m30
+slow|Slow cooker, 12V|100|m240
+lunch|Lunch box or food warmer|45|m60
+Drinks
+kettle|Kettle, 12V|200|m20
+kett240|Kettle, 240V|1800|a m3
+coffee|Coffee machine, 12V|250|m10
+pod|Pod coffee machine, 240V|1350|a m3
+esp|Espresso machine, 240V|1400|a m5
+frother|Milk frother|450|a m3
+cgrind|Coffee grinder|150|a m1
+mug|Heated travel mug|40|m30
+240V cooking
+fry240|Air fryer, 240V|1400|a m20
+micro|Microwave|1100|a m5
+toaster|Toaster|900|a m3
+induct|Induction cooktop|1200|a m20
+bench|Benchtop oven|1400|a m30
+bbq|Electric BBQ or grill|1000|a m20
+frypan|Electric frying pan, 240V|1200|a m20
+press240|Sandwich press, 240V|1000|a m8
+rice240|Rice cooker, 240V|500|a m25
+slow240|Slow cooker, 240V|220|a m300
+pc240|Pressure cooker, 240V|1000|a m30
+thermo|Thermomix or cooking machine|900|a m20
+blender|Blender|600|a m2
+stick|Stick or hand mixer|300|a m3
+waffle|Waffle or pie maker|900|a m8
+popcorn|Popcorn maker|1000|a m5
+seal|Vacuum sealer|100|a m2
+Phones and computers
+phone|Phone or iPhone|20|e20
+tablet|Tablet or iPad|30|e40
+laptop|Laptop|60|e75
+gamelap|Gaming laptop|180|a
+desk|Desktop computer|200|a
+screen|Computer monitor|30|a
+watch|Smart watch|5|e2
+ear|Earbuds or headphones|5|e3
+wchg|Wireless phone charger|15|e27
+pbank|Power bank|20|e85
+drone|Drone battery|45|e45
+camera|Camera battery|10|e10
+action|Action camera|10|e8
+ereader|E-reader|5|e8
+hdd|External hard drive|10|
+printer|Printer|30|a m5
+TV, games and music
+tv|TV, 24 inch 12V|35|
+tvbig|TV, 32 inch 12V|45|
+tv240|TV, 240V|80|a
+proj12|Projector, 12V|60|
+projector|Projector, 240V|100|a
+ps5|PS5|200|a
+xbox|Xbox Series X|160|a
+xboxs|Xbox Series S|75|a
+switch|Nintendo Switch|15|
+console|Steam Deck or handheld console|20|
+speaker|Bluetooth speaker|10|e25
+party|Party speaker|40|
+stereo|Car stereo|40|
+soundbar|Soundbar|30|a
+dvd|DVD player|15|
+satbox|Satellite TV box and dish|25|
+gamp|Guitar amp|50|a
+Internet, radio and cameras
+starlink|Starlink Mini|30|
+starstd|Starlink Standard|75|
+router|Wi-Fi router or modem|10|
+hotspot|Mobile hotspot|5|e15
+booster|Phone signal booster|15|
+uhf|UHF radio|6|
+gps|GPS or navigation screen|10|
+dash|Dash cam|5|
+revcam|Reversing camera|8|
+cctv|Security camera|6|
+Lights and bugs
+inside|Interior lights|15|
+led|LED camp light|10|
+strip|Awning LED strip|16|
+flood|Work or flood light|40|
+lamp|Reading light|3|
+fairy|Fairy lights|5|
+lantern|Rechargeable lantern|10|e20
+torch|Torch|10|e18
+headt|Head torch|5|e5
+zapper|Mosquito zapper|10|
+Cooling
+fan|12V fan|15|
+fanbig|Large camp fan|30|
+mist|Misting fan|20|
+vent|Roof vent fan|35|
+evap|Evaporative cooler|60|
+ac12|12V air conditioner|500|
+acport|Portable air conditioner, 240V|350|a
+acroof|Caravan roof air conditioner|1000|a
+dehum|Dehumidifier|240|a
+purify|Air purifier|30|a
+Heating and bed
+heater|Diesel heater|20|
+gasheat|Gas heater fan|40|
+fanheat|Fan or space heater, 240V|1500|a
+blanket|Heated blanket, 12V|45|
+blank240|Electric blanket, 240V|80|a
+vest|Heated vest or jacket|10|e40
+seat|Heated seat|45|
+Water and washing
+pump|Water pump|70|m10
+shower|Camp shower pump|40|m10
+gashw|Gas hot water unit|40|m10
+toilet|Electric toilet flush|40|m1
+uvfilt|UV water filter|15|
+bilge|Bilge pump|40|m10
+wash12|Mini washing machine|60|m15
+wash|Caravan washing machine|250|a m20
+iron|Iron|1200|a m10
+Bathroom
+hairdry|Hair dryer|1600|a m5
+straight|Hair straightener|100|a m10
+curler|Curling wand|60|a m10
+shaver|Electric shaver|15|e5
+toothb|Electric toothbrush|5|e5
+clip|Hair clippers|10|e8
+Health and baby
+cpap|CPAP, no humidifier|40|
+cpaph|CPAP with humidifier|80|
+oxy|Oxygen concentrator|100|
+neb|Nebuliser|60|a m10
+mobility|Mobility scooter|120|a e400
+hearing|Hearing aid charger|3|e1
+bottle|Bottle warmer|60|m10
+steril|Bottle steriliser|500|a m10
+bpump|Breast pump|12|m20
+bmon|Baby monitor|5|
+Tools and 4WD
+comp|Air compressor, single|275|m20
+comp2|Air compressor, twin|600|m10
+apump|Mattress or tent air pump|80|m5
+tool|Cordless tool battery|60|e90
+aabatt|AA battery charger|10|e12
+drill|Drill, 240V|600|a m5
+agrind|Angle grinder, 240V|900|a m5
+solder|Soldering iron|60|m15
+vac12|Car vacuum, 12V|100|m10
+vacst|Stick vacuum|25|e60
+vac240|Vacuum, 240V|1000|a m10
+winch|Electric winch|3000|m2
+mover|Caravan mover or electric jack|300|m5
+awning|Electric awning or step|60|m1
+Bikes and boats
+ebike|E-bike battery|150|a e500
+escoot|E-scooter|70|a e350
+troll|Electric outboard or trolling motor|400|m60
+fishf|Fish finder|12|
+livewell|Bait tank pump|25|
+Always on
+inverter|Inverter by itself|10|
+panel|Control panel and monitors|5|
+gasdet|Gas or smoke alarm|2|`);
+const upg=o=>{if(o.fav)return o;const N={Fridge:'fridge',Starlink:'starlink',PS5:'ps5',Projector:'projector',Inverter:'inverter'},X={tv24:'tv',tv32:'tvbig',aircon:'ac12',oven72:'oven',oven130:'oven',oven260:'oven',kettle3:'kettle',engel40:'fridge',engel80:'fridge',kings60:'fridge',fr50:'fridge'},g={fav:['fridge','starlink','ps5','projector','laptop'],on:[],q:{},m:{},own:(o.own||[]).map(i=>({id:i.id,n:i.n,w:i.w}))};
+  for(const n of o.on||[])if(N[n])g.on.push(N[n]);for(const n in o.w||{})if(N[n]&&n!=='Fridge')g.m[N[n]]={w:o.w[n],by:'you'};for(const k in o.x||{}){const id=X[k]||k;if(!g.fav.includes(id))g.fav.push(id);if(!g.on.includes(id))g.on.push(id);if(o.x[k]>1)g.q[id]=o.x[k]}return g};
+let gear=upg(load('gear',{})),stab='fav';const keep=()=>save('gear',gear),item=id=>{for(const c of CAT)for(const i of c[1])if(i.id===id)return i;return gear.own.find(i=>i.id===id)},favs=()=>gear.fav.map(item).filter(Boolean);
+/* What one item costs: your own reading first, the typical figure only until there is one. A measured 240V item already includes inverter losses. */
+const cost=i=>{const m=gear.m[i.id],w=m?m.w:i.w,ac=i.ac&&m?.by!=='meter';return{w:i.d?w*i.d/100:w,ac,q:gear.q[i.id]||1,wh:i.e||(i.m?w*i.m/60:0)}};
+const info=i=>{const m=gear.m[i.id],w=m?m.w:i.w;return(i.d?f1(w,0)+' W running, about '+f1(w*i.d/100,0)+' W average':f1(w,w<10&&w%1?1:0)+' W')+(i.m?', '+(i.m>=60?i.m/60+' h':i.m+' min')+' a use':i.e?', one full charge':'')};
+const join=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];let pk='';
+function plan(r){const F=favs(),h=F.map(i=>`<button data-g="${esc(i.id)}" aria-pressed="${gear.on.includes(i.id)}">${esc(i.n)}<span>${gear.q[i.id]>1?gear.q[i.id]+' × ':''}${f1(cost(i).w,0)} W${gear.m[i.id]?.by==='meter'?' ✓':''}</span></button>`).join('')+'<button data-g="+" class="plus">+ Add gear<span>All devices</span></button>';if(h!==pk){pk=h;$('pick').innerHTML=h}
+  const L=F.filter(i=>gear.on.includes(i.id)),run=[],once=[];let big=0;for(const i of L){const c=cost(i);(c.wh?once:run).push((c.q>1?c.q+' × ':'')+i.n);if(i.ac)big=Math.max(big,i.w)}
+  const say2=(x,y)=>{T('runBig',x);T('runSub',y)};if(!L.length)return say2('','');if(!r)return say2('','Waiting for a battery reading.');
+  const q=runHours(r.rem,r.cap,r.n,set.reserve,L.map(cost)),nm=L.filter(i=>gear.m[i.id]?.by!=='meter').length,tail=(nm?nm===L.length?' Typical watts, measure yours for a better answer.':' Some watts are typical, not measured yet.':' From your own measurements.')+(big>=1000?' Needs an inverter bigger than '+big+' W.':'')+(r.a>.5?' Charging is not counted.':'');
+  if(q.spare<=0)return say2('Already at your '+set.reserve+'%','Charge the battery before running these.');if(q.once>q.spare)return say2('Not enough battery','That would take you below your '+set.reserve+'%.');
   if(q.h===null)return say2(q.pct<1?'Uses under 1%':'Uses about '+f1(q.pct,0)+'%','Of your battery, for one use of: '+join(once)+'.'+tail);
-  say2('About '+rough(q.h),'Until the battery is at '+set.reserve+'%, with '+join(run)+' running non-stop'+(once.length?', after one use of: '+join(once):'')+'. Estimated '+f1(q.w,0)+' W.'+tail)}
-/* The Other list */
-function rows(){const t=$('find').value.trim().toLowerCase(),row=i=>{const q=gear.x[i[0]]||0;return`<div class="it${q?' on':''}"><div><b>${esc(i[1])}</b><span>${i[2]} W · ${esc(i[3])}${i[4]===3?' · estimate':''}</span></div>${q?`<div class="st"><button data-d="${esc(i[0])}" aria-label="One less ${esc(i[1])}">−</button><b>${q}</b><button data-a="${esc(i[0])}" aria-label="One more ${esc(i[1])}">+</button></div>`:`<button data-a="${esc(i[0])}" aria-label="Add ${esc(i[1])}">Add</button>`}</div>`};
-  const G=[...(gear.own.length?[['Your own gear',all().slice(-gear.own.length)]]:[]),...CAT].map(([n,L])=>[n,L.filter(i=>!t||(i[1]+' '+n).toLowerCase().includes(t))]).filter(g=>g[1].length);
-  $('items').innerHTML=G.map(([n,L])=>`<h3>${n}</h3>${L.map(row).join('')}`).join('')||'<p class="dim">Nothing matches. Add it as your own below.</p>';const n=xs().length;T('sheetN',n?n+' picked':'')}
+  say2('About '+rough(q.h),'Until the battery is at '+set.reserve+'%, with '+join(run)+' running'+(once.length?', after one use of: '+join(once):'')+'. About '+f1(q.w,0)+' W.'+tail)}
+/* Favourites and the full list */
+function rows(){const t=$('find').value.trim().toLowerCase(),fv=stab==='fav';for(const b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.s===stab);$('find').hidden=fv;$('ownB').hidden=fv;
+  if(fv){$('items').innerHTML=favs().map(i=>{const m=gear.m[i.id],e=esc(i.id),n=esc(i.n);return`<div class="fv"><div class="ft"><div><b>${n}</b><span class="${m?'ok':''}">${m?m.by==='meter'?'✓ Measured on your van':'Set by you':'Typical figure'} · ${info(i)}</span></div><button data-rm="${e}" aria-label="Remove ${n} from favourites">✕</button></div><div class="fb"><label>Watts <input data-w="${e}" type="number" inputmode="numeric" min="1" max="3500" value="${Math.round((m?m.w:i.w)*10)/10}"></label><div class="st"><button data-d="${e}" aria-label="One less ${n}">−</button><b>${gear.q[i.id]||1}</b><button data-a="${e}" aria-label="One more ${n}">+</button></div><button class="ms" data-ms="${e}">Measure</button></div></div>`}).join('')||'<p class="dim" style="margin-top:18px">No favourites yet. Tap All devices and add some.</p>';return}
+  const G=[...(gear.own.length?[['Your own',gear.own]]:[]),...CAT].map(([n,L])=>[n,L.filter(i=>!t||(i.n+' '+n).toLowerCase().includes(t))]).filter(g=>g[1].length);
+  $('items').innerHTML=G.map(([n,L])=>`<h3>${n}</h3>`+L.map(i=>{const on=gear.fav.includes(i.id);return`<div class="it${on?' on':''}"><div><b>${esc(i.n)}</b><span>${info(i)}</span></div><button data-f="${esc(i.id)}" aria-pressed="${on}" aria-label="${on?'Remove':'Add'} ${esc(i.n)}">${on?'★ Added':'☆ Add'}</button></div>`}).join('')).join('')||'<p class="dim">Nothing matches. Add it as your own below.</p>'}
+/* Measure one appliance: a steady reading, then you switch it on or off, and the difference is that appliance. */
+let ms=null;function measure(id){ms={i:item(id),t:Date.now()};T('mT','Measure '+ms.i.n);$('mSave').hidden=true;$('mAgain').hidden=true;$('meas').showModal();msDraw()}
+function msDraw(){if(!ms||ms.done)return;const n=ms.i.n,say3=(a,b)=>{T('mBig',a);T('mSub',b)},r=cur;if(mode==='demo')return say3('Not in the demo','Measuring needs your real battery. Tap More, Disconnect, then Connect battery.');
+  if(!fresh())return say3('No live reading','Get back to a green Live dot, then try again.');if(r.a>.5){ms.t=Date.now();return say3('Battery is charging','Charging goes up and down, so it would spoil the reading. Stop charging, then wait here.')}
+  const L=live.filter(x=>x.t>=ms.t);let k=0;L.forEach((x,j)=>{if(j&&(x.t-L[j-1].t>15e3||L[j-1].gap))k=j});const v=meter(L.slice(k).map(x=>x.w)),now='The van is using '+f1(Math.max(0,-r.w),0)+' W right now.';
+  if(v.step==='steady')return say3('Getting ready…','Leave everything as it is for a few seconds. '+now);if(v.step==='wait')return say3('Now switch it on',(Date.now()-ms.t>12e4?'No clear change seen yet. It may be too small for the battery to read, so use the label instead. ':'Switch on just the '+n+'. If it is already running, switch it off instead. ')+now);
+  if(v.step==='settle')return say3('Got it, reading…','Leave it as it is. '+(v.n+1)+' of 5');ms.done=1;ms.w=Math.round(v.w*10)/10;say3(f1(ms.w,0)+' W','That is what your '+n+' uses'+(ms.i.d?' while its motor is running. The app counts about '+ms.i.d+'% of that, because it switches on and off.':ms.i.ac?', with inverter losses already included.':'.')+' If anything else switched on or off just now, try again.');$('mSave').hidden=false;$('mAgain').hidden=false}
 function batt(r){const c=r?.cells;if(!c){$('cells').innerHTML='';$('bl').innerHTML='';T('gapS','');T('gap',r?'Cell voltages were not readable this time.':'No reading yet.')}else{const hi=Math.max(...c),lo=Math.min(...c),g=(hi-lo)*1e3,av=c.reduce((x,y)=>x+y)/c.length,dv=c.map(v=>(v-av)*1e3);
     $('cells').innerHTML=c.map((v,i)=>{const n=Math.max(1,Math.round(lev(v)*10)),on=r.bal>>i&1;return`<div class="${on?'bal':''}"><span class="cap"></span><div class="can">${Array.from({length:10},(_,j)=>`<i${9-j<n?` style="background:${cellCol(v)}"`:''}></i>`).join('')}</div><b>${f1(v,3)}</b><span class="tag">Cell ${i+1}</span><br><span class="tag">${on?'Balancing':cellWord(v)}</span></div>`}).join('');
     T('gapS',f1(g,0)+' mV apart');$('gapS').className=g>=set.gap?'bad':'in';
@@ -370,17 +551,21 @@ $('connect').onclick=pick;$('demoB').onclick=startDemo;$('demo2').onclick=()=>{m
 $('sw').onclick=e=>{const u=e.target.dataset.u;if(!u)return;unit=u;for(const b of $('sw').children)b.setAttribute('aria-pressed',b.dataset.u===u);liveGraph()};
 $('nav').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){try{history.replaceState(null,'','#'+k)}catch{}show(k)}};addEventListener('hashchange',()=>show(location.hash.slice(1)));
 $('seg').onclick=e=>{if(e.target.dataset.r){range=e.target.dataset.r;hist()}};
-$('pick').onclick=e=>{const n=e.target.closest('button')?.dataset.g;if(!n)return;if(n==='+'){$('find').value='';rows();$('sheet').showModal();$('sheet').scrollTop=0;return}const on=!gear.on.includes(n);gear.on=on?[...gear.on,n]:gear.on.filter(x=>x!==n);keep();event(n+(on?' picked':' unpicked')+(fresh()?', '+(cur.w<0?'using ':'charging ')+f1(Math.abs(cur.w),0)+' W at the time':''));plan(cur)};
-$('find').oninput=rows;$('items').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.a||b.dataset.d,q=Math.min(20,Math.max(0,(gear.x[id]||0)+(b.dataset.a?1:-1)));if(q)gear.x[id]=q;else{delete gear.x[id];if(id.startsWith('own'))gear.own=gear.own.filter(o=>o.id!==id)}keep();rows();plan(cur)};
-$('sheetX').onclick=()=>$('sheet').close();$('clr').onclick=()=>{gear.x={};gear.own=[];keep();rows();plan(cur)};
-$('ownF').onsubmit=e=>{e.preventDefault();const n=$('ownN').value.trim(),w=Math.round(+$('ownW').value);if(!n||!(w>=1&&w<=3000))return;const id='own'+Date.now();gear.own.push({id,n,w});gear.x[id]=1;keep();e.target.reset();$('find').value='';rows();plan(cur);$('sheet').scrollTop=0};
-$('wts').onchange=e=>{const n=e.target.id.slice(2),v=Math.round(+e.target.value);if(v>=1&&v<=3000){gear.w[n]=v;save('gear',gear)}e.target.value=gw(GEAR.find(g=>g[0]===n));plan(cur)};
+const open=t=>{stab=t;$('find').value='';rows();$('sheet').showModal();$('sheet').scrollTop=0};
+$('pick').onclick=e=>{const n=e.target.closest('button')?.dataset.g;if(!n)return;if(n==='+')return open('all');const on=!gear.on.includes(n);gear.on=on?[...gear.on,n]:gear.on.filter(x=>x!==n);keep();event(item(n).n+(on?' picked':' unpicked')+(fresh()?', '+(cur.w<0?'using ':'charging ')+f1(Math.abs(cur.w),0)+' W at the time':''));plan(cur)};
+$('favB').onclick=()=>open('fav');$('tabs').onclick=e=>{if(e.target.dataset.s){stab=e.target.dataset.s;rows();$('sheet').scrollTop=0}};$('find').oninput=rows;$('sheetX').onclick=()=>$('sheet').close();
+const drop=id=>{gear.fav=gear.fav.filter(x=>x!==id);gear.on=gear.on.filter(x=>x!==id)};
+$('items').onclick=e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.ms)return measure(d.ms);if(d.f)gear.fav.includes(d.f)?drop(d.f):gear.fav.push(d.f);if(d.rm)drop(d.rm);const id=d.a||d.d;if(id){const q=Math.min(20,Math.max(1,(gear.q[id]||1)+(d.a?1:-1)));q>1?gear.q[id]=q:delete gear.q[id]}keep();rows();plan(cur)};
+$('items').onchange=e=>{const id=e.target.dataset.w,v=+e.target.value;if(!id)return;if(v>=1&&v<=3500)gear.m[id]={w:v,by:'you'};keep();rows();plan(cur)};
+$('ownF').onsubmit=e=>{e.preventDefault();const n=$('ownN').value.trim(),w=Math.round(+$('ownW').value);if(!n||!(w>=1&&w<=3500))return;const id='own'+Date.now();gear.own.push({id,n,w});gear.fav.push(id);keep();e.target.reset();stab='fav';rows();plan(cur);$('sheet').scrollTop=0};
+$('mX').onclick=()=>$('meas').close();$('meas').onclose=()=>{ms=null};$('mAgain').onclick=()=>{ms={i:ms.i,t:Date.now()};$('mSave').hidden=$('mAgain').hidden=true;msDraw()};
+$('mSave').onclick=()=>{if(!ms?.done)return;gear.m[ms.i.id]={w:ms.w,by:'meter',t:Date.now()};if(!gear.fav.includes(ms.i.id))gear.fav.push(ms.i.id);keep();event(ms.i.n+' measured at '+f1(ms.w,0)+' W');$('meas').close();rows();plan(cur)};
 $('set').onchange=e=>{const s=SET.find(x=>'set-'+x[0]===e.target.id),v=+e.target.value;if(!s)return;if(e.target.value!==''&&v>=s[2]&&v<=s[3]){set[s[0]]=v;save('set',set);if(cur)check(cur)}else e.target.value=set[s[0]];draw()};
 $('csv').onclick=e=>copy('time,seconds_recorded,percent,volts,ah_in,ah_out,wh_in,wh_out,source\n'+store().mins.filter(m=>m[4]).map(m=>[new Date(m[0]*6e4).toISOString(),m[1],f1(m[2]/m[4]),f1(m[3]/m[4],2),...m.slice(5).map(x=>x.toFixed(4)),mode==='demo'?'DEMO':'battery'].join()).join('\n'),e.target);
 $('cpy').onclick=e=>copy('Power Pro log\n'+JSON.stringify(stats)+'\n'+raw.join('\n'),e.target);
 let sure=0;$('wipe').onclick=e=>{const b=e.target;if(mode==='demo'){say('Demo history is never saved.');return}if(Date.now()-sure>4000){sure=Date.now();b.textContent='Tap again to delete';setTimeout(()=>b.textContent='Clear history',4000);return}sure=0;real.mins=[];real.peak={};save('min',[]);save('peak',{});b.textContent='Clear history';draw()};
 addEventListener('pagehide',()=>{if(mode==='live'){save('min',real.mins);save('peak',real.peak)}});
-const roC=new ResizeObserver(()=>tab==='history'&&hist());roC.observe($('c1'));setInterval(draw,1000);requestAnimationFrame(frame);
+const roC=new ResizeObserver(()=>tab==='history'&&hist());roC.observe($('c1'));setInterval(()=>{draw();msDraw()},1000);requestAnimationFrame(frame);
 if(!navigator.bluetooth){startDemo();say('This browser cannot use Bluetooth, so this is the demo. For live readings, open the app’s own link in Bluefy.')}
 T('ver','Version '+VER);
 /* A phone can keep an old copy of this page. On its own site, look for a newer one before connecting. */
